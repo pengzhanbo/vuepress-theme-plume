@@ -8,7 +8,29 @@ import {
 import { isPackageExists } from 'local-pkg'
 
 // 动态加载的依赖
-const dynamicImport = ['artplayer', 'dashjs', 'hls.js', 'mpegts.js', 'shiki', 'pyodide', 'qrcode', 'artalk', 'giscus', 'twikoo', '@waline', 'photoswipe', 'chart.js', 'echarts', 'flowchart.ts', 'markmap', 'mermaid', 'katex', 'register-service-worker', '@docsearch']
+const dynamicImport = [
+  'artplayer',
+  'dashjs',
+  'hls.js',
+  'mpegts.js',
+  'shiki',
+  'pyodide',
+  'qrcode',
+  'artalk',
+  'giscus',
+  'twikoo',
+  '@waline',
+  'photoswipe',
+  'chart.js',
+  'echarts',
+  'flowchart.ts',
+  '@markmap',
+  'mermaid',
+  'katex',
+  'register-service-worker',
+  '@docsearch',
+  '@mathjax/src',
+]
 const VUE_REG = /node_modules[\\/](?:@?vue[\\/]|vue-router|floating-vue)/
 
 function excludeDynamicImport(id: string) {

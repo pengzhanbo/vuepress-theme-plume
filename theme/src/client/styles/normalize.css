@@ -45,6 +45,7 @@ body {
   text-autospace: normal;
   text-rendering: optimizelegibility;
   -webkit-text-size-adjust: 100%;
+  /* stylelint-disable-next-line declaration-property-value-no-unknown */
   text-spacing-trim: normal;
 }
 

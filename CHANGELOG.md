@@ -1,3 +1,13 @@
+# [1.0.0-rc.220](https://github.com/pengzhanbo/vuepress-theme-plume/compare/v1.0.0-rc.219...v1.0.0-rc.220) (2026-11-29)
+
+### Bug Fixes
+
+* fix incorrect path normalization in windows OS ([#1093](https://github.com/pengzhanbo/vuepress-theme-plume/issues/1093)) ([ab36224](https://github.com/pengzhanbo/vuepress-theme-plume/commit/ab36224d6fde68a175c78505afb0a7fd7a3214ed))
+
+### Performance Improvements
+
+* **theme:** update dynamic-import list ([610bd6a](https://github.com/pengzhanbo/vuepress-theme-plume/commit/610bd6a199ea7406acd00f386ef13d94f468472a))
+
 # [1.0.0-rc.219](https://github.com/pengzhanbo/vuepress-theme-plume/compare/v1.0.0-rc.218...v1.0.0-rc.219) (2026-11-20)
 
 ### Bug Fixes

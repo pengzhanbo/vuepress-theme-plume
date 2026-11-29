@@ -6,28 +6,38 @@ catalogMode: prefer
 minimumReleaseAge: 7200
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
-  - '@eslint/markdown@9.0.0'
-  - '@pengzhanbo/eslint-config-vue@2.15.1'
-  - '@pengzhanbo/eslint-config@2.15.1'
-  - '@pengzhanbo/stylelint-config@2.15.1'
-  - '@stylelint-types/stylelint-order@8.1.4'
-  - '@stylelint-types/stylelint-scss@7.5.0'
-  - '@stylelint-types/stylelint-stylistic@6.0.1'
-  - '@stylistic/eslint-plugin@6.0.1'
-  - '@typescript-eslint/eslint-plugin@8.73.0'
-  - '@typescript-eslint/parser@8.73.0'
-  - '@typescript-eslint/project-service@8.73.0'
-  - '@typescript-eslint/scope-manager@8.73.0'
-  - '@typescript-eslint/tsconfig-utils@8.73.0'
-  - '@typescript-eslint/type-utils@8.73.0'
-  - '@typescript-eslint/types@8.73.0'
-  - '@typescript-eslint/typescript-estree@8.73.0'
-  - '@typescript-eslint/utils@8.73.0'
-  - '@typescript-eslint/visitor-keys@8.73.0'
-  - eslint-plugin-jsdoc@65.4.10
-  - eslint-plugin-perfectionist@5.14.0
-  - eslint-plugin-unicorn@80.0.0
-  - postcss-html@2.0.1
+  - '@vuepress/bundler-vite@2.0.0-rc.33'
+  - '@vuepress/bundlerutils@2.0.0-rc.33'
+  - '@vuepress/cli@2.0.0-rc.33'
+  - '@vuepress/client@2.0.0-rc.33'
+  - '@vuepress/core@2.0.0-rc.33'
+  - '@vuepress/helper@2.0.0-rc.142'
+  - '@vuepress/highlighter-helper@2.0.0-rc.142'
+  - '@vuepress/markdown@2.0.0-rc.33'
+  - '@vuepress/plugin-cache@2.0.0-rc.142'
+  - '@vuepress/plugin-comment@2.0.0-rc.142'
+  - '@vuepress/plugin-copy-code@2.0.0-rc.142'
+  - '@vuepress/plugin-docsearch@2.0.0-rc.142'
+  - '@vuepress/plugin-git@2.0.0-rc.142'
+  - '@vuepress/plugin-llms@2.0.0-rc.142'
+  - '@vuepress/plugin-markdown-chart@2.0.0-rc.142'
+  - '@vuepress/plugin-markdown-hint@2.0.0-rc.142'
+  - '@vuepress/plugin-markdown-image@2.0.0-rc.142'
+  - '@vuepress/plugin-markdown-include@2.0.0-rc.142'
+  - '@vuepress/plugin-markdown-math@2.0.0-rc.142'
+  - '@vuepress/plugin-nprogress@2.0.0-rc.142'
+  - '@vuepress/plugin-photo-swipe@2.0.0-rc.142'
+  - '@vuepress/plugin-reading-time@2.0.0-rc.142'
+  - '@vuepress/plugin-replace-assets@2.0.0-rc.142'
+  - '@vuepress/plugin-seo@2.0.0-rc.142'
+  - '@vuepress/plugin-shiki@2.0.0-rc.142'
+  - '@vuepress/plugin-sitemap@2.0.0-rc.142'
+  - '@vuepress/plugin-watermark@2.0.0-rc.142'
+  - '@vuepress/shared@2.0.0-rc.33'
+  - '@vuepress/shiki-twoslash@2.0.0-rc.142'
+  - '@vuepress/utils@2.0.0-rc.33'
+  - vuepress@2.0.0-rc.33
+  - watermark-js-plus@1.6.7
 
 trustPolicy: no-downgrade
 trustPolicyExclude:
@@ -58,28 +68,28 @@ overrides:
   '@shikijs/twoslash': ^4.6.0
   '@xmldom/xmldom': '>=0.9.12'
   axios: '>=1.21.1'
-  baseline-browser-mapping: ^2.11.37
-  brace-expansion: '>=5.0.13'
+  baseline-browser-mapping: ^2.11.39
+  brace-expansion: '>=5.1.0'
   chokidar: 'catalog:prod'
-  dompurify: '>=3.4.17'
+  dompurify: '>=3.5.0'
   esbuild: '>=0.28.2'
   fast-uri: '>=4.2.3'
   follow-redirects: '>=1.16.3'
   form-data: '>=4.0.6'
-  katex: '>=0.18.2'
+  katex: '>=0.19.1'
   linkify-it: ^6.1.0
   lodash: '>=4.18.1'
   lodash-es: '>=4.18.1'
   markdown-it: ^15.0.3
   mermaid: '>=12.3.0'
-  minimatch: '>=11.0.1'
+  minimatch: '>=11.0.9'
   postcss: '>=8.5.33'
   qs: '>=6.17.1'
   sass-embedded: 'catalog:peer'
   shell-quote: '>=1.12.0'
-  simple-git: '>=4.0.2'
+  simple-git: '>=4.1.0'
   tmp: '>=0.2.7'
-  undici: '>=8.12.4'
+  undici: '>=8.13.1'
   uuid: '>=14.0.3'
   vite: 'catalog:dev'
   vue: 'catalog:prod'
@@ -110,25 +120,25 @@ catalogs:
     '@types/stylus': ^0.48.43
     '@types/three': ^0.187.0
     '@types/webpack-env': ^1.18.8
-    '@vitest/coverage-v8': ^5.1.0
+    '@vitest/coverage-v8': ^5.1.1
     bumpp: ^12.3.0
     conventional-changelog: ^8.1.3
     conventional-changelog-angular: ^9.4.0
-    cpx2: ^9.0.3
+    cpx2: ^9.1.0
     cross-env: ^10.1.0
     eslint: ^10.15.0
     http-server: ^14.1.1
     less: ^4.9.1
     markdown-it: ^15.0.3
-    markdownlint-cli: ^0.50.0
+    markdownlint-cli: ^0.50.1
     memfs: ^4.80.1
     mermaid: ^12.3.0
     nano-staged: ^1.0.2
-    oxfmt: ^0.78.0
+    oxfmt: ^0.80.0
     postcss: ^8.5.33
     rimraf: ^6.1.4
     simple-git-hooks: ^2.14.0
-    stylelint: ^18.0.0
+    stylelint: ^18.1.0
     stylus: ^0.64.0
     taze: ^21.3.0
     tsconfig-vuepress: ^7.0.0
@@ -136,10 +146,10 @@ catalogs:
     typescript: ^6.0.3
     unrun: ^0.3.1
     vite: ^8.3.8
-    vitest: ^5.1.0
+    vitest: ^5.1.1
     wait-on: ^9.5.1
   peer:
-    '@iconify/json': ^2.2.556
+    '@iconify/json': ^2.2.560
     '@mathjax/src': ^4.1.3
     '@pinyin-pro/data': ^1.3.1
     artplayer: ^5.4.0
@@ -165,38 +175,38 @@ catalogs:
     '@markmap/render': ^1.1.1
     '@markmap/toolbar': ^1.1.1
     '@markmap/view': ^1.1.1
-    '@mdit/plugin-attrs': ^1.5.0
+    '@mdit/plugin-attrs': ^1.5.1
     '@mdit/plugin-container': ^2.2.0
-    '@mdit/plugin-footnote': ^1.2.0
+    '@mdit/plugin-footnote': ^1.3.0
     '@mdit/plugin-inline-rule': ^2.2.5
-    '@mdit/plugin-sub': ^1.2.0
-    '@mdit/plugin-sup': ^1.2.0
+    '@mdit/plugin-sub': ^1.2.1
+    '@mdit/plugin-sup': ^1.2.1
     '@mdit/plugin-tab': ^2.1.1
-    '@mdit/plugin-tasklist': ^1.3.0
+    '@mdit/plugin-tasklist': ^1.3.1
     '@pengzhanbo/utils': ^3.12.0
     '@shikijs/colorized-brackets': ^4.6.0
     '@shikijs/transformers': ^4.6.0
-    '@vueuse/core': ^15.0.0
-    '@vueuse/integrations': ^15.0.0
-    cac: ^7.1.0
-    chart.js: ^4.6.1
+    '@vueuse/core': ^15.1.0
+    '@vueuse/integrations': ^15.1.0
+    cac: ^7.1.1
+    chart.js: ^4.6.2
     chokidar: ^6.0.0
     dayjs: ^1.11.23
     echarts: ^6.1.0
     eta: ^4.6.0
-    find-file-icon: ^1.0.0
+    find-file-icon: ^1.1.0
     flowchart.ts: ^4.0.0
-    focus-trap: ^8.2.4
+    focus-trap: ^8.2.6
     gray-matter: ^4.0.3
     hash-wasm: ^4.13.0
-    js-tokens: ^10.0.0
+    js-tokens: ^10.0.1
     js-yaml: ^5.5.0
     katex: ^0.19.1
     local-pkg: ^2.0.0
     mark.js: ^8.11.1
     markdown-it-cjk-friendly: ^3.0.0
     minisearch: ^7.2.0
-    nano-spawn: ^2.1.0
+    nano-spawn: ^3.0.0
     nanoid: ^6.0.2
     os-locale: ^8.0.0
     p-map: ^7.1.1
@@ -204,7 +214,7 @@ catalogs:
     picocolors: ^1.1.1
     picomatch: ^4.0.7
     qrcode: ^1.5.4
-    rolldown: ^1.3.2
+    rolldown: ^1.3.3
     sanitize-html: ^2.18.2
     shiki: ^4.6.0
     sort-package-json: ^4.1.0
@@ -212,29 +222,29 @@ catalogs:
     tm-grammars: ^1.32.22
     tm-themes: ^1.12.12
     unplugin-vue-components: ^32.1.0
-    vue: ^3.5.45
+    vue: ^3.5.46
     vue-router: ^5.5.1
   vuepress:
-    '@vuepress/bundler-vite': 2.0.0-rc.32
-    '@vuepress/helper': 2.0.0-rc.138
-    '@vuepress/plugin-cache': 2.0.0-rc.138
-    '@vuepress/plugin-comment': 2.0.0-rc.138
-    '@vuepress/plugin-copy-code': 2.0.0-rc.138
-    '@vuepress/plugin-docsearch': 2.0.0-rc.138
-    '@vuepress/plugin-git': 2.0.0-rc.138
-    '@vuepress/plugin-llms': 2.0.0-rc.138
-    '@vuepress/plugin-markdown-chart': 2.0.0-rc.138
-    '@vuepress/plugin-markdown-hint': 2.0.0-rc.138
-    '@vuepress/plugin-markdown-image': 2.0.0-rc.138
-    '@vuepress/plugin-markdown-include': 2.0.0-rc.138
-    '@vuepress/plugin-markdown-math': 2.0.0-rc.138
-    '@vuepress/plugin-nprogress': 2.0.0-rc.138
-    '@vuepress/plugin-photo-swipe': 2.0.0-rc.138
-    '@vuepress/plugin-reading-time': 2.0.0-rc.138
-    '@vuepress/plugin-replace-assets': 2.0.0-rc.138
-    '@vuepress/plugin-seo': 2.0.0-rc.138
-    '@vuepress/plugin-shiki': 2.0.0-rc.138
-    '@vuepress/plugin-sitemap': 2.0.0-rc.138
-    '@vuepress/plugin-watermark': 2.0.0-rc.138
-    '@vuepress/shiki-twoslash': 2.0.0-rc.138
-    vuepress: 2.0.0-rc.32
+    '@vuepress/bundler-vite': 2.0.0-rc.33
+    '@vuepress/helper': 2.0.0-rc.142
+    '@vuepress/plugin-cache': 2.0.0-rc.142
+    '@vuepress/plugin-comment': 2.0.0-rc.142
+    '@vuepress/plugin-copy-code': 2.0.0-rc.142
+    '@vuepress/plugin-docsearch': 2.0.0-rc.142
+    '@vuepress/plugin-git': 2.0.0-rc.142
+    '@vuepress/plugin-llms': 2.0.0-rc.142
+    '@vuepress/plugin-markdown-chart': 2.0.0-rc.142
+    '@vuepress/plugin-markdown-hint': 2.0.0-rc.142
+    '@vuepress/plugin-markdown-image': 2.0.0-rc.142
+    '@vuepress/plugin-markdown-include': 2.0.0-rc.142
+    '@vuepress/plugin-markdown-math': 2.0.0-rc.142
+    '@vuepress/plugin-nprogress': 2.0.0-rc.142
+    '@vuepress/plugin-photo-swipe': 2.0.0-rc.142
+    '@vuepress/plugin-reading-time': 2.0.0-rc.142
+    '@vuepress/plugin-replace-assets': 2.0.0-rc.142
+    '@vuepress/plugin-seo': 2.0.0-rc.142
+    '@vuepress/plugin-shiki': 2.0.0-rc.142
+    '@vuepress/plugin-sitemap': 2.0.0-rc.142
+    '@vuepress/plugin-watermark': 2.0.0-rc.142
+    '@vuepress/shiki-twoslash': 2.0.0-rc.142
+    vuepress: 2.0.0-rc.33

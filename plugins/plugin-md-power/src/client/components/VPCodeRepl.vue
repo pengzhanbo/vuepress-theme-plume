@@ -2,9 +2,6 @@
 import { useMediaQuery } from '@vueuse/core'
 import { defineAsyncComponent, shallowRef } from 'vue'
 import { useCodeRepl } from '../composables/codeRepl.js'
-import IconClose from './icons/IconClose.vue'
-import IconConsole from './icons/IconConsole.vue'
-import IconRun from './icons/IconRun.vue'
 import Loading from './icons/Loading.vue'
 
 defineProps<{
@@ -51,7 +48,7 @@ function runCode() {
         v-show="loaded && finished" type="button"
         class="icon-run" title="Run Code" aria-label="Run code" @click="runCode"
       >
-        <IconRun aria-hidden="true" />
+        <span class="vpi-code-play" aria-hidden="true" />
       </button>
     </div>
     <Editor v-if="editable">
@@ -61,13 +58,13 @@ function runCode() {
     <div ref="outputEl" class="code-repl-pin" />
     <div v-if="!firstRun" class="code-repl-output" role="status" aria-live="polite">
       <div class="output-head">
-        <IconConsole class="icon-console" aria-hidden="true" />
+        <span class="vpi-console" aria-hidden="true" />
         <span class="title">console</span>
         <span v-if="lang && backendVersion" class="output-version">
           Running on: {{ lang }} <i>{{ backendVersion }}</i>
         </span>
         <button type="button" class="icon-close-button" aria-label="Clear output" @click="onCleanRun">
-          <IconClose class="icon-close" aria-hidden="true" />
+          <span class="icon-close vpi-close" aria-hidden="true" />
         </button>
       </div>
       <div v-if="!loaded" class="output-content">
@@ -268,5 +265,17 @@ function runCode() {
   margin-top: 12px;
   border-top: 1px solid var(--vp-c-divider);
   transition: border-color var(--vp-t-color);
+}
+
+.vpi-code-play {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1em' height='1em' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M7.01 2a3 3 0 0 1 1.502.41l11.994 6.995A3 3 0 0 1 22 11.998a3 3 0 0 1-1.323 2.49l-.166.105l-12 7A3.002 3.002 0 0 1 4 19V5.001A3 3 0 0 1 7.01 2'/%3E%3C/svg%3E");
+}
+
+.vpi-close {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1em' height='1em' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m18 18l-6-6m0 0L6 6m6 6l6-6m-6 6l-6 6'/%3E%3C/svg%3E");
+}
+
+.vpi-console {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1em' height='1em' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='m7 11l2-2l-2-2m4 6h4'/%3E%3Crect width='18' height='18' x='3' y='3' rx='2' ry='2'/%3E%3C/g%3E%3C/svg%3E");
 }
 </style>

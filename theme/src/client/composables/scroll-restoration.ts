@@ -5,11 +5,11 @@ import { useScrollRestoration } from 'vue-router/experimental'
 import { useRoute, useRouter } from 'vuepress/client'
 import { consumeSkippedScrollRestoration, inBrowser, resolveAnchorScrollPosition } from '../utils/index.js'
 
-// 已触发但尚未进入路由守卫的浏览器前进/后退导航
+// 已触发但尚未进入路由守卫的浏览器前进/后退标记
 let pendingHistoryNavigation = false
 
-// 当前正在进行的导航是否由浏览器前进/后退触发
-let currentHistoryNavigation = false
+// 已绑定到具体导航（以目标 fullPath 标识）的浏览器前进/后退标记
+let historyNavigationTarget: string | null = null
 
 // 是否刚发生了页内锚点点击
 let pendingFragmentClick = false
@@ -50,26 +50,48 @@ function markHistoryNavigation(): void {
 /**
  * 清除尚未绑定到导航的标记。
  *
- * 导航被取消或被其它导航替代时调用，避免标记残留到之后的导航。
+ * 主动导航会替代尚未完成的历史导航时调用，避免标记残留到之后的导航。
  */
-function clearPendingHistoryNavigation(): void {
+function clearPendingMarks(): void {
   pendingHistoryNavigation = false
   pendingFragmentClick = false
 }
 
 /**
- * 获取并消费当前导航的历史导航标记。
+ * 将待处理的前进/后退标记绑定到紧随其后的导航。
  *
- * @returns Whether the current navigation is a history traversal / 当前导航是否来自浏览器前进/后退
+ * @param fullPath - Full path of the navigation / 导航的完整路径
  */
-function consumeHistoryNavigation(): boolean {
-  const isHistoryNavigation = currentHistoryNavigation
-
-  currentHistoryNavigation = false
+function bindHistoryNavigation(fullPath: string): void {
+  historyNavigationTarget = pendingHistoryNavigation ? fullPath : null
   pendingHistoryNavigation = false
-  pendingFragmentClick = false
+}
 
-  return isHistoryNavigation
+/**
+ * 清除指定导航自己的前进/后退标记。
+ *
+ * 只清除匹配的导航，较早导航的回调不会清除之后导航的标记。
+ *
+ * @param fullPath - Full path of the navigation / 导航的完整路径
+ */
+function clearHistoryNavigation(fullPath: string): void {
+  if (historyNavigationTarget === fullPath)
+    historyNavigationTarget = null
+}
+
+/**
+ * 获取并消费指定导航的前进/后退标记。
+ *
+ * @param fullPath - Full path of the navigation / 导航的完整路径
+ * @returns Whether the navigation is a history traversal / 该导航是否来自浏览器前进/后退
+ */
+function consumeHistoryNavigation(fullPath: string): boolean {
+  if (historyNavigationTarget !== fullPath)
+    return false
+
+  historyNavigationTarget = null
+
+  return true
 }
 
 /**
@@ -82,14 +104,12 @@ function restoreScroll(
   entry: ScrollRestorationSessionEntry | null | undefined,
   to: RouteLocationNormalized,
 ): void {
-  const isHistoryNavigation = consumeHistoryNavigation()
-
   // 仅同步 hash 的导航：页面保持当前位置，正在进行的锚点平滑滚动不会被中断。
   if (consumeSkippedScrollRestoration(to.fullPath))
     return
 
   // 浏览器前进/后退：保留存档的阅读位置，命中了存档就不再滚动到标题。
-  if (isHistoryNavigation && entry?.default)
+  if (consumeHistoryNavigation(to.fullPath) && entry?.default)
     return
 
   // 没有锚点：保持内置恢复的结果（存档位置或页面顶部）。
@@ -136,7 +156,7 @@ export function setupScrollRestoration(): void {
   const stopHistoryListen = router.options.history.listen((_to, _from, { type }) => {
     if (String(type) !== 'pop') {
       // 主动导航会替代尚未完成的历史导航，标记不能留给这次导航
-      clearPendingHistoryNavigation()
+      clearPendingMarks()
       return
     }
 
@@ -182,9 +202,8 @@ export function setupScrollRestoration(): void {
 
   // 页面切换时先关闭平滑滚动，避免新旧页面之间出现滚动动画，导航结束后再恢复。
   router.beforeEach((to, from) => {
-    // 历史导航标记只属于紧随其后的这次导航，导航开始时即完成绑定
-    currentHistoryNavigation = pendingHistoryNavigation
-    pendingHistoryNavigation = false
+    // 前进/后退标记只属于紧随其后的这次导航，导航开始时即完成绑定
+    bindHistoryNavigation(to.fullPath)
 
     if (from.path !== to.path)
       document.documentElement.classList.remove('smooth')
@@ -192,13 +211,11 @@ export function setupScrollRestoration(): void {
 
   let smoothTimer: ReturnType<typeof setTimeout> | undefined
 
-  router.afterEach((_to, _from, failure) => {
-    // 导航被取消或被替代：标记失效，后续导航不应因此跳过标题定位
-    if (failure) {
-      currentHistoryNavigation = false
-      pendingHistoryNavigation = false
-      pendingFragmentClick = false
-    }
+  router.afterEach((to, _from, failure) => {
+    // 该导航被取消或被替代：只让它自己的标记失效，
+    // 避免较早导航的回调清除之后导航的标记
+    if (failure)
+      clearHistoryNavigation(to.fullPath)
 
     void nextTick(() => {
       clearTimeout(smoothTimer)

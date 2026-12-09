@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   ANCHOR_SCROLL_OFFSET,
-  clearSkippedScrollPosition,
-  consumeSkippedScrollPosition,
+  clearSkippedScrollRestoration,
+  consumeSkippedScrollRestoration,
   decodeHash,
   resolveAnchorScrollPosition,
-  skipScrollPosition,
+  skipScrollRestoration,
 } from '../utils/scroll.js'
 
 let win: any
@@ -63,36 +63,34 @@ describe('resolveAnchorScrollPosition', () => {
   })
 })
 
-describe('skipped scroll position', () => {
-  it('consumes the position of the matching navigation only once', () => {
-    const position = { left: 0, top: 320 }
+describe('skipped scroll restoration', () => {
+  it('consumes the skip of the matching navigation only once', () => {
+    skipScrollRestoration('/guide#install')
 
-    skipScrollPosition('/guide#install', position)
-
-    expect(consumeSkippedScrollPosition('/guide#usage')).toBeNull()
-    expect(consumeSkippedScrollPosition('/guide#install')).toEqual(position)
-    expect(consumeSkippedScrollPosition('/guide#install')).toBeNull()
+    expect(consumeSkippedScrollRestoration('/guide#usage')).toBe(false)
+    expect(consumeSkippedScrollRestoration('/guide#install')).toBe(true)
+    expect(consumeSkippedScrollRestoration('/guide#install')).toBe(false)
   })
 
-  it('drops the position when the navigation did not happen', () => {
-    skipScrollPosition('/guide#install', { left: 0, top: 320 })
-    clearSkippedScrollPosition('/guide#usage')
+  it('drops the skip when the navigation did not happen', () => {
+    skipScrollRestoration('/guide#install')
+    clearSkippedScrollRestoration('/guide#usage')
 
-    expect(consumeSkippedScrollPosition('/guide#install')).toEqual({ left: 0, top: 320 })
+    expect(consumeSkippedScrollRestoration('/guide#install')).toBe(true)
 
-    skipScrollPosition('/guide#install', { left: 0, top: 320 })
-    clearSkippedScrollPosition('/guide#install')
+    skipScrollRestoration('/guide#install')
+    clearSkippedScrollRestoration('/guide#install')
 
-    expect(consumeSkippedScrollPosition('/guide#install')).toBeNull()
+    expect(consumeSkippedScrollRestoration('/guide#install')).toBe(false)
   })
 
-  it('ignores an expired position', () => {
+  it('ignores an expired skip', () => {
     vi.useFakeTimers()
     vi.setSystemTime(0)
 
-    skipScrollPosition('/guide#install', { left: 0, top: 320 })
+    skipScrollRestoration('/guide#install')
     vi.setSystemTime(10_000)
 
-    expect(consumeSkippedScrollPosition('/guide#install')).toBeNull()
+    expect(consumeSkippedScrollRestoration('/guide#install')).toBe(false)
   })
 })

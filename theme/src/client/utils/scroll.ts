@@ -10,10 +10,9 @@ export interface ScrollPosition {
   top: number
 }
 
-// 需要还原而不是滚动到路由的滚动位置
-interface SkippedScroll {
+// 需要跳过滚动恢复的导航
+interface SkippedRestoration {
   fullPath: string
-  position: ScrollPosition
   at: number
 }
 
@@ -25,7 +24,7 @@ interface SkippedScroll {
 const SKIP_TTL = 2000
 
 // 待处理的跳过标记
-let skippedScroll: SkippedScroll | null = null
+let skippedRestoration: SkippedRestoration | null = null
 
 /**
  * 解码 hash，它可能来自 `location.hash`，此时是百分号编码的。
@@ -53,16 +52,16 @@ export function decodeHash(hash: string): string {
 }
 
 /**
- * 标记一次需要保持滚动位置的导航。
+ * 标记一次需要跳过滚动恢复的导航。
  *
- * 供滚动监听同步 URL hash 时使用：该导航不能移动页面，否则新的滚动位置会改变
- * 激活标题，进而再次写入 hash 并再次滚动。
+ * 供滚动监听同步 URL hash 时使用：该导航只更新地址栏，不能移动页面。
+ * 这里记录的是「跳过恢复」而不是导航前的位置，因为在平滑滚动过程中记录的位置
+ * 只是动画的中间态，按它恢复会中断正在前往锚点的滚动。
  *
  * @param fullPath - Full path of the navigation / 导航的完整路径
- * @param position - Position to restore / 需要还原的滚动位置
  */
-export function skipScrollPosition(fullPath: string, position: ScrollPosition): void {
-  skippedScroll = { fullPath, position, at: Date.now() }
+export function skipScrollRestoration(fullPath: string): void {
+  skippedRestoration = { fullPath, at: Date.now() }
 }
 
 /**
@@ -70,25 +69,25 @@ export function skipScrollPosition(fullPath: string, position: ScrollPosition): 
  *
  * @param fullPath - Full path of the navigation / 导航的完整路径
  */
-export function clearSkippedScrollPosition(fullPath: string): void {
-  if (skippedScroll?.fullPath === fullPath)
-    skippedScroll = null
+export function clearSkippedScrollRestoration(fullPath: string): void {
+  if (skippedRestoration?.fullPath === fullPath)
+    skippedRestoration = null
 }
 
 /**
- * 获取并消费指定导航需要还原的滚动位置。
+ * 获取并消费指定导航的跳过标记。
  *
  * @param fullPath - Full path of the navigation / 导航的完整路径
- * @returns Position to restore, or `null` / 需要还原的位置，没有则为 `null`
+ * @returns Whether the scroll restoration should be skipped / 是否跳过滚动恢复
  */
-export function consumeSkippedScrollPosition(fullPath: string): ScrollPosition | null {
-  if (!skippedScroll || skippedScroll.fullPath !== fullPath)
-    return null
+export function consumeSkippedScrollRestoration(fullPath: string): boolean {
+  if (!skippedRestoration || skippedRestoration.fullPath !== fullPath)
+    return false
 
-  const { at, position } = skippedScroll
-  skippedScroll = null
+  const { at } = skippedRestoration
+  skippedRestoration = null
 
-  return Date.now() - at < SKIP_TTL ? position : null
+  return Date.now() - at < SKIP_TTL
 }
 
 /**

@@ -128,9 +128,9 @@ export function useCaniuseBaseline(data: ShallowRef<CaniuseFeatureData>) {
     return {
       type,
       title: finalTitle,
-      description: simpleMdRender(finalDesc),
+      description: simpleMdRender(stripHtmlTags(finalDesc, ['code', 'strong', 'em'])),
       label,
-      reason: simpleMdRender(status?.reason || ''),
+      reason: status?.reason ? simpleMdRender(stripHtmlTags(status?.reason || '', ['code', 'strong', 'em'])) : '',
     }
   })
 

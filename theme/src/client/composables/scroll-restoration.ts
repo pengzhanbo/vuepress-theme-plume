@@ -3,28 +3,24 @@ import type { ScrollRestorationSessionEntry } from 'vue-router/experimental'
 import { nextTick, onMounted, watch } from 'vue'
 import { useScrollRestoration } from 'vue-router/experimental'
 import { useRoute, useRouter } from 'vuepress/client'
-import { consumeSkippedScrollPosition, inBrowser, resolveAnchorScrollPosition } from '../utils/index.js'
+import { consumeSkippedScrollRestoration, inBrowser, resolveAnchorScrollPosition } from '../utils/index.js'
 
 /**
  * 还原一次导航的滚动位置
  *
- * @param entry - Saved positions of the target route / 目标路由保存的位置
+ * @param _entry - Saved positions of the target route, already restored by VuePress / VuePress 已恢复的目标路由存档位置
  * @param to - Target route / 目标路由
  */
 function restoreScroll(
-  entry: ScrollRestorationSessionEntry | null | undefined,
+  _entry: ScrollRestorationSessionEntry | null | undefined,
   to: RouteLocationNormalized,
 ): void {
-  // 内部同步 hash 引起的导航：还原导航前的位置，页面不移动。
-  const skipped = consumeSkippedScrollPosition(to.fullPath)
-
-  if (skipped) {
-    window.scrollTo({ ...skipped, behavior: 'instant' })
+  // 仅同步 hash 的导航：页面保持当前位置，正在进行的锚点平滑滚动不会被中断。
+  if (consumeSkippedScrollRestoration(to.fullPath))
     return
-  }
 
-  // 命中了保存的位置（浏览器前进/后退等）或没有锚点时，保持内置恢复的结果。
-  if (entry?.default || !to.hash)
+  // 没有锚点：保持内置恢复的结果（存档位置或页面顶部）。
+  if (!to.hash)
     return
 
   // 锚点导航：滚动到锚点位置，并补偿导航栏高度。

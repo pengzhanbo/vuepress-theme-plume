@@ -3,13 +3,13 @@ import type { Router } from 'vuepress/client'
 import type { ThemeOutline } from '../../shared/index.js'
 import { useThrottleFn, useTimeoutFn, watchDebounced } from '@vueuse/core'
 import { onMounted, onUnmounted, onUpdated, ref } from 'vue'
-import { onContentUpdated, useRouter } from 'vuepress/client'
+import { onContentUpdated, useRouter, withoutScrollRestoration } from 'vuepress/client'
 import {
   ACTIVE_ANCHOR_OFFSET,
-  clearSkippedScrollPosition,
+  clearSkippedScrollRestoration,
   decodeHash,
   getAbsoluteTop,
-  skipScrollPosition,
+  skipScrollRestoration,
 } from '../utils/index.js'
 import { useData } from './data.js'
 import { useLayout } from './layout.js'
@@ -536,8 +536,9 @@ export function useActiveAnchor(container: Ref<HTMLElement | null>, marker: Ref<
  * 滚动位置发生变化 → 重新计算激活标题 → 再次写入 hash → 再次滚动，最终表现为
  * 页面在不同的 hash 之间不停自动滚动。
  *
- * 这里通过 {@link skipScrollPosition} 标记该导航，让主题的滚动恢复保持当前位置，
- * 而不是滚动到锚点。
+ * 这里通过 {@link skipScrollRestoration} 让主题的滚动恢复跳过该导航，并借助
+ * {@link withoutScrollRestoration} 跳过 VuePress 自带的恢复。两者都只跳过恢复、
+ * 不还原任何位置，锚点平滑滚动过程中写入的中间 hash 才不会中断滚动动画。
  *
  * @param router - Vue Router instance / Vue Router 实例
  * @param hash - New hash value / 新的哈希值
@@ -552,13 +553,13 @@ async function updateHash(router: Router, hash: string): Promise<void> {
 
   const fullPath = router.resolve({ path, query, hash }).fullPath
 
-  // 记录当前位置：滚动恢复会在导航后还原它，页面不会移动。
-  skipScrollPosition(fullPath, { left: window.scrollX, top: window.scrollY })
+  // 该导航只同步地址栏，页面保持当前位置。
+  skipScrollRestoration(fullPath)
 
   try {
-    await router.replace({ path, query, hash })
+    await router.replace(withoutScrollRestoration({ path, query, hash }))
   }
   catch {
-    clearSkippedScrollPosition(fullPath)
+    clearSkippedScrollRestoration(fullPath)
   }
 }

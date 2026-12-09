@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CaniuseFeatureData } from '../../../shared/index.js'
+import { useDarkMode } from '@vuepress/helper/client'
 import { toRef } from 'vue'
 import { useCaniuseBaseline } from '../../composables/caniuse.js'
 import Deprecated from './BaselineDeprecated.vue'
@@ -23,6 +24,7 @@ const icons = {
 }
 
 const { baseline, supportList } = useCaniuseBaseline(toRef(() => data))
+const isDark = useDarkMode()
 </script>
 
 <template>
@@ -32,7 +34,7 @@ const { baseline, supportList } = useCaniuseBaseline(toRef(() => data))
       <span v-else v-html="data.title" />
     </p>
     <div class="baseline-container">
-      <component :is="icons[baseline.type]" :key="baseline.type" class="logo" />
+      <component :is="icons[baseline.type]" :key="baseline.type" class="logo" :dark="isDark" />
       <div class="baseline-content">
         <p class="header">
           <span v-if="baseline.title">{{ baseline.title }}</span>

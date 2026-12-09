@@ -41,7 +41,7 @@ const baselineInfo: Record<
 }
 const baselineBrowsers: string[] = ['chrome', 'edge', 'firefox', 'safari']
 
-const dateFormat = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long' })
+const dateFormat = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' })
 
 export const BROWSERS = [
   'ie',
@@ -92,8 +92,8 @@ export function useCaniuseData(feature: Ref<string>) {
       const res = await http.get<CaniuseFeatureData>(`https://caniuse.pengzhanbo.cn/${name}.json`)
       data.value = {
         ...res,
-        title: simpleMdRender(stripHtmlTags(res.title, ['code'])),
-        description: simpleMdRender(stripHtmlTags(res.description, ['code', 'strong', 'em'])),
+        title: res.title ? simpleMdRender(stripHtmlTags(res.title, ['code'])) : '',
+        description: res.description ? simpleMdRender(stripHtmlTags(res.description, ['code', 'strong', 'em'])) : '',
       }
     }
     catch {

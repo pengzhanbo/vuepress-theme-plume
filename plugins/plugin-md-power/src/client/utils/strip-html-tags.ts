@@ -14,8 +14,9 @@ export function stripHtmlTags(input: string, keepTags: string[] = []): string {
   do {
     previous = current
     current = current.replace(/<[^<>]*>/g, (tag) => {
-      const name = tag.match(/^<\/?\s*([a-z][\w-]*)/i)?.[1]
-      return name && keep.has(name.toLowerCase()) ? tag : ''
+      const match = tag.match(/^<(\/?)\s*([a-z][\w-]*)/i)
+      const name = match?.[2]
+      return name && keep.has(name.toLowerCase()) ? `<${match?.[1] ?? ''}${name}>` : ''
     })
   } while (current !== previous)
   return current

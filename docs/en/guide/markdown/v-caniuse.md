@@ -103,7 +103,6 @@ Result:
 
 Result:
 
-
 @[caniuse baseline](mdn-css_at-rules_view-transition)
 
 @[caniuse baseline](mdn-api_document_write)

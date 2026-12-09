@@ -93,8 +93,26 @@ export default defineUserConfig({
 
 ```md
 @[caniuse baseline](css-matches-pseudo)
+@[caniuse baseline](mdn-css_at-rules_view-transition)
+@[caniuse baseline](mdn-api_document_write)
+@[caniuse baseline](mdn-api_backgroundfetchregistration_abort)
+@[caniuse baseline](zstd)
+@[caniuse baseline](mdn-api_entrysync)
+@[caniuse baseline](it-unknown-feature)
 ```
 
 效果：
 
 @[caniuse baseline](css-matches-pseudo)
+
+@[caniuse baseline](mdn-css_at-rules_view-transition)
+
+@[caniuse baseline](mdn-api_document_write)
+
+@[caniuse baseline](mdn-api_backgroundfetchregistration_abort)
+
+@[caniuse baseline](zstd)
+
+@[caniuse baseline](mdn-api_entrysync)
+
+@[caniuse baseline](it-unknown-feature)

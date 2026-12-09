@@ -4,12 +4,9 @@
  * @[caniuse image](feature_name)  // 弃用
  */
 
-import type { Markdown, MarkdownEnv } from 'vuepress/markdown'
+import type { Markdown } from 'vuepress/markdown'
 import type { CanIUseMode, CanIUseOptions, CanIUseTokenMeta } from '../../shared/index.js'
-import { colors } from 'vuepress/utils'
 import { createContainerPlugin } from '../container/createContainer.js'
-import { logger } from '../utils/logger.js'
-import { nanoid } from '../utils/nanoid.js'
 import { stringifyAttrs } from '../utils/stringifyAttrs.js'
 import { createEmbedRuleBlock } from './createEmbedRuleBlock.js'
 
@@ -20,7 +17,7 @@ const UNDERLINE_RE = /_+/g
  * @[caniuse](feature_name)
  * ```
  */
-export function caniusePlugin(md: Markdown, { mode: defaultMode = 'embed' }: CanIUseOptions = {}): void {
+export function caniusePlugin(md: Markdown, { mode: defaultMode = 'table' }: CanIUseOptions = {}): void {
   createEmbedRuleBlock<CanIUseTokenMeta>(md, {
     type: 'caniuse',
     meta: (info, source) => {
@@ -31,7 +28,7 @@ export function caniusePlugin(md: Markdown, { mode: defaultMode = 'embed' }: Can
         versions: versions.replace(/\}/g, ''),
       }
     },
-    content: (meta, env) => resolveCanIUse(md, meta, env),
+    content: meta => resolveCanIUse(meta),
   })
 }
 
@@ -47,45 +44,30 @@ export function caniusePlugin(md: Markdown, { mode: defaultMode = 'embed' }: Can
  */
 export function legacyCaniuse(
   md: Markdown,
-  { mode = 'embed' }: CanIUseOptions = {},
+  { mode = 'table' }: CanIUseOptions = {},
 ): void {
-  const modeMap: CanIUseMode[] = ['image', 'embed', 'baseline']
+  const modeMap: CanIUseMode[] = ['table', 'baseline']
   const isMode = (mode: CanIUseMode): boolean => modeMap.includes(mode)
 
   mode = isMode(mode) ? mode : modeMap[0]
   createContainerPlugin(md, 'caniuse', {
-    before: (info, _t, _i, _o, env = {}) => {
+    before: (info, _t, _i, _o) => {
       const feature = info.split(/\s+/)[0]
       const versions = info.match(/\{(.*)\}/)?.[1] || ''
-      return feature ? resolveCanIUse(md, { feature, mode, versions }, env) : ''
+      return feature ? resolveCanIUse({ feature, mode, versions }) : ''
     },
     after: () => '',
   })
 }
 
-function resolveCanIUse(md: Markdown, { feature, mode, versions }: CanIUseTokenMeta, env: MarkdownEnv): string {
+function resolveCanIUse({ feature, mode, versions }: CanIUseTokenMeta): string {
   if (!feature)
     return ''
 
-  if (mode === 'image') {
-    logger.warn(`[caniuse] image mode is deprecated, use ${
-      colors.cyan(`@[caniuse](${feature})`)
-    } instead. (${colors.gray(env.filePathRelative || '')})`)
-    const link = 'https://caniuse.bitsofco.de/image/'
-    const alt = md.utils.escapeHtml(`Data on support for the ${feature} feature across the major browsers from caniuse.com`)
-    const escapedFeature = md.utils.escapeHtml(feature)
-    return `<p><picture>
-      <source type="image/webp" srcset="${link}${escapedFeature}.webp">
-      <source type="image/png" srcset="${link}${escapedFeature}.png">
-      <img src="${link}${escapedFeature}.jpg" alt="${alt}" width="100%">
-    </picture></p>`
-  }
-
   feature = feature.replace(UNDERLINE_RE, '_')
   const { past, future } = resolveVersions(versions)
-  const meta = nanoid()
 
-  return `<VPCaniuse${stringifyAttrs({ feature, meta, past, future, baseline: mode === 'baseline' })} />`
+  return `<VPCaniuse${stringifyAttrs({ feature, past, future, baseline: mode === 'baseline' })} />`
 }
 
 function resolveVersions(versions: string): { past: number, future: number } {

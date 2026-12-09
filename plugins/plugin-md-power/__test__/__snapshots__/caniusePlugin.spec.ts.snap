@@ -37,42 +37,30 @@ exports[`caniusePlugin > should not work 8`] = `
 "
 `;
 
-exports[`caniusePlugin > should work 1`] = `"<VPCaniuse feature="feature" meta="test-id" :past="2" :future="1" />"`;
+exports[`caniusePlugin > should work 1`] = `"<VPCaniuse feature="feature" :past="2" :future="1" />"`;
 
-exports[`caniusePlugin > should work 2`] = `"<VPCaniuse feature="feature" meta="test-id" :past="2" :future="1" baseline />"`;
+exports[`caniusePlugin > should work 2`] = `"<VPCaniuse feature="feature" :past="2" :future="1" baseline />"`;
 
-exports[`caniusePlugin > should work 3`] = `"<VPCaniuse feature="feature" meta="test-id" :past="2" :future="1" />"`;
+exports[`caniusePlugin > should work 3`] = `"<VPCaniuse feature="feature" :past="2" :future="1" />"`;
 
-exports[`caniusePlugin > should work 4`] = `"<VPCaniuse feature="feature" meta="test-id" :past="2" :future="0" />"`;
+exports[`caniusePlugin > should work 4`] = `"<VPCaniuse feature="feature" :past="2" :future="0" />"`;
 
-exports[`caniusePlugin > should work 5`] = `"<VPCaniuse feature="feature" meta="test-id" :past="2" :future="0" /><VPCaniuse feature="feature" meta="test-id" :past="2" :future="0" />"`;
+exports[`caniusePlugin > should work 5`] = `"<VPCaniuse feature="feature" :past="2" :future="0" /><VPCaniuse feature="feature" :past="2" :future="0" />"`;
 
-exports[`caniusePlugin > should work 6`] = `"<VPCaniuse feature="feature" meta="test-id" :past="2" :future="0" />"`;
+exports[`caniusePlugin > should work 6`] = `"<VPCaniuse feature="feature" :past="2" :future="0" />"`;
 
-exports[`caniusePlugin > should work with options 1`] = `"<VPCaniuse feature="feature" meta="test-id" :past="2" :future="1" baseline />"`;
+exports[`caniusePlugin > should work with options 1`] = `"<VPCaniuse feature="feature" :past="2" :future="1" baseline />"`;
 
-exports[`caniusePlugin > should work with options 2`] = `"<VPCaniuse feature="feature" meta="test-id" :past="2" :future="1" />"`;
+exports[`caniusePlugin > should work with options 2`] = `"<VPCaniuse feature="feature" :past="2" :future="1" />"`;
 
-exports[`caniusePlugin > should work with options 3`] = `"<VPCaniuse feature="feature" meta="test-id" :past="2" :future="0" />"`;
+exports[`caniusePlugin > should work with options 3`] = `"<VPCaniuse feature="feature" :past="2" :future="0" />"`;
 
-exports[`legacyCaniuse > should work 1`] = `"<VPCaniuse feature="feature" meta="test-id" :past="2" :future="1" />"`;
+exports[`legacyCaniuse > should work 1`] = `"<VPCaniuse feature="feature" :past="2" :future="1" />"`;
 
-exports[`legacyCaniuse > should work 2`] = `"<VPCaniuse feature="feature{-2,4}" meta="test-id" :past="2" :future="0" />"`;
+exports[`legacyCaniuse > should work 2`] = `"<VPCaniuse feature="feature{-2,4}" :past="2" :future="0" />"`;
 
 exports[`legacyCaniuse > should work 3`] = `""`;
 
-exports[`legacyCaniuse > should work with unknown mode 1`] = `
-"<p><picture>
-      <source type="image/webp" srcset="https://caniuse.bitsofco.de/image/feature.webp">
-      <source type="image/png" srcset="https://caniuse.bitsofco.de/image/feature.png">
-      <img src="https://caniuse.bitsofco.de/image/feature.jpg" alt="Data on support for the feature feature across the major browsers from caniuse.com" width="100%">
-    </picture></p>"
-`;
+exports[`legacyCaniuse > should work with unknown mode 1`] = `"<VPCaniuse feature="feature" :past="2" :future="1" />"`;
 
-exports[`legacyCaniuse > should work with unknown mode 2`] = `
-"<p><picture>
-      <source type="image/webp" srcset="https://caniuse.bitsofco.de/image/feature{-2,4}.webp">
-      <source type="image/png" srcset="https://caniuse.bitsofco.de/image/feature{-2,4}.png">
-      <img src="https://caniuse.bitsofco.de/image/feature{-2,4}.jpg" alt="Data on support for the feature{-2,4} feature across the major browsers from caniuse.com" width="100%">
-    </picture></p>"
-`;
+exports[`legacyCaniuse > should work with unknown mode 2`] = `"<VPCaniuse feature="feature{-2,4}" :past="2" :future="0" />"`;

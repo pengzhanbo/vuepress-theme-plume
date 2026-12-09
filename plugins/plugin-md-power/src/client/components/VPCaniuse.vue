@@ -1,90 +1,53 @@
 <script setup lang="ts">
-import { useDarkMode } from '@vuepress/helper/client'
-import { useEventListener } from '@vueuse/core'
-import { computed, ref } from 'vue'
+import { toRef } from 'vue'
+import { useCaniuseData } from '../composables/caniuse.js'
+import CaniuseBaseline from './Caniuse/Baseline.vue'
+import CaniuseTable from './Caniuse/Table.vue'
+import Loading from './icons/Loading.vue'
 
-interface MessageData {
-  type: string
-  payload?: {
-    feature?: string
-    meta?: string
-    height: number
-  }
-}
+import '../styles/caniuse-icon.css'
+import '../styles/caniuse.css'
 
-const { feature, past = 2, future = 1, meta = '', baseline = false } = defineProps<{
+const { feature, baseline = false, past, future } = defineProps<{
   feature: string
+  baseline?: boolean
   past?: number
   future?: number
-  meta?: string
-  baseline?: boolean
 }>()
 
-const url = 'https://caniuse.pengzhanbo.cn/'
-const origin = new URL(url).origin
-
-const height = ref(baseline ? '150px' : '350px')
-
-const isDark = useDarkMode()
-const source = computed(() => {
-  const source = `${url}${feature}${baseline ? '/baseline#' : `#past=${past}&future=${future}&`}meta=${meta}&theme=${isDark.value ? 'dark' : 'light'}`
-
-  return source
-})
-
-useEventListener('message', (event) => {
-  if (event.origin !== origin)
-    return
-
-  const data = parseData(event.data)
-  const { type, payload } = data
-  if (
-    type === 'ciu-embed'
-    && payload
-    && payload.feature === feature
-    && payload.meta === meta
-  ) {
-    height.value = `${Math.ceil(payload.height)}px`
-  }
-})
-
-function parseData(data: string | MessageData): MessageData {
-  if (typeof data === 'string') {
-    try {
-      return JSON.parse(data)
-    }
-    catch {
-      return { type: '' }
-    }
-  }
-  return data
-}
+const { data, loaded } = useCaniuseData(toRef(() => feature))
 </script>
 
 <template>
-  <div class="ciu_embed" :class="{ baseline }">
-    <iframe :src="source" :style="{ height }" :title="`Can I use ${feature}`" />
+  <div class="vp-caniuse" :data-caniuse="feature">
+    <Loading v-if="!loaded" />
+    <template v-else-if="data">
+      <CaniuseBaseline v-if="baseline" :data />
+      <CaniuseTable v-else :data :past :future />
+    </template>
+    <p v-else class="error-unknown">
+      <strong>[Caniuse]</strong> Unknown Feature: <code>{{ feature }}</code>
+    </p>
   </div>
 </template>
 
 <style>
-.ciu_embed {
+.vp-caniuse {
+  position: relative;
+}
+
+.vp-caniuse .error-unknown {
+  padding: 8px 12px;
   margin: 16px -24px;
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-danger-soft);
+  transition: background-color var(--vp-t-color), color var(--vp-t-color);
 }
 
-.ciu_embed.baseline {
-  overflow: hidden;
-  border-radius: 8px;
-}
-
-.ciu_embed iframe {
-  width: 100%;
-  border: none;
-}
-
-@media (min-width: 768px) {
-  .ciu_embed {
+@media (min-width: 640px) {
+  .vp-caniuse .error-unknown {
     margin: 16px 0;
+    border-radius: 8px;
   }
 }
 </style>

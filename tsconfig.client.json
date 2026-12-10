@@ -4,6 +4,15 @@
     "paths": {
       "@theme/*": [
         "./theme/src/client/components/*"
+      ],
+      "@vuepress-plume/plugin-search": [
+        "./plugins/plugin-search/src/shared/index.ts"
+      ],
+      "vuepress-plugin-md-power": [
+        "./plugins/plugin-md-power/src/shared/index.ts"
+      ],
+      "vuepress-plugin-md-power/client": [
+        "./plugins/plugin-md-power/src/client/index.ts"
       ]
     },
     "types": [

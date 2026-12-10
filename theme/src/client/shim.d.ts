@@ -29,23 +29,31 @@ declare module '@theme/*' {
 }
 
 /**
- * `@internal/*` are virtual modules generated at build time by VuePress/theme.
+ * Fallback for `@internal/*` virtual modules generated at build time by
+ * VuePress/theme that have no dedicated declaration below.
  *
- * `@internal/*` 是 VuePress 与主题在构建期生成的虚拟模块。
+ * Only a default export is declared so the shim stays valid under ESM
+ * (`module: ESNext` + `verbatimModuleSyntax`); every module that is imported
+ * with named bindings must declare them explicitly.
+ *
+ * `@internal/*` 是 VuePress 与主题在构建期生成的虚拟模块，这里是通用兜底声明。
+ *
+ * 仅声明默认导出，以保证本声明在 ESM（`module: ESNext` + `verbatimModuleSyntax`）
+ * 下合法；任何以具名导入方式使用的模块，都必须在下文显式声明。
  */
 declare module '@internal/*' {
   const mod: any
-  export = mod
+  export default mod
 }
 
-declare module '*.module.css' {
-  const classes: { [key: string]: string }
-  export default classes
+declare module '@internal/encrypt-snippets' {
+  const snippets: Record<string, () => Promise<{ default: string }>>
+  export default snippets
 }
 
-declare module '*.css' {
-  const styles: string
-  export default styles
+declare module '@internal/md-power/replEditorData' {
+  const editorData: any
+  export default editorData
 }
 
 declare module '@internal/articleTagColors' {
@@ -56,44 +64,35 @@ declare module '@internal/articleTagColors' {
 }
 
 declare module '@internal/themePlumeData' {
-  import type { PlumeThemeData } from '../shared/index.js'
-
-  const themeData: PlumeThemeData
+  const themeData: import('../shared/index.js').ThemeData
   export {
     themeData,
   }
 }
 
 declare module '@internal/postsData' {
-  import type { ThemePosts } from '../shared/index.js'
-
-  const postsData: Record<string, ThemePosts>
+  const postsData: Record<string, import('../shared/index.js').ThemePosts>
   export {
     postsData,
   }
 }
 
 declare module '@internal/seriesData' {
-  import type { ThemeSeriesData } from '../shared/index.js'
-
-  const seriesData: ThemeSeriesData
+  const seriesData: import('../shared/index.js').ThemeSeriesData
   export {
     seriesData,
   }
 }
 
 declare module '@internal/collectionsData' {
-  import type { ThemeCollectionItem } from '../shared/index.js'
-  const collections: Record<string, ThemeCollectionItem[]>
+  const collections: Record<string, import('../shared/index.js').ThemeCollectionItem[]>
   export {
     collections,
   }
 }
 
 declare module '@internal/sidebar' {
-  import type { ThemeSidebarData } from '../shared/index.js'
-
-  const sidebar: ThemeSidebarData
+  const sidebar: import('../shared/index.js').ThemeSidebarData
   export {
     sidebar,
   }
@@ -137,9 +136,7 @@ declare module '@internal/home-hero-effects' {
 }
 
 declare module '@internal/bulletin-data' {
-  import type { BulletinOptions } from '../shared/index.js'
-
-  const bulletinData: Record<string, BulletinOptions>
+  const bulletinData: Record<string, import('../shared/index.js').BulletinOptions>
   export {
     bulletinData,
   }

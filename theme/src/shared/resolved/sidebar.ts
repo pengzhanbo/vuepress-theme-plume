@@ -11,8 +11,6 @@ import type { ThemeSidebar } from '../features/sidebar.js'
  * `@internal/sidebar` 虚拟模块的数据结构。
  * 构建期由 `prepareSidebar` 写入、客户端侧边栏 composable 消费。
  * 作为唯一类型来源，避免 node 侧与客户端 shim 在结构变更时静默失配。
- *
- * @internal
  */
 export interface ThemeSidebarData {
   /**
@@ -41,7 +39,6 @@ export interface ThemeSidebarData {
  *
  * 已解析的侧边栏
  * 已处理的侧边栏配置，准备用于渲染
- * @internal
  */
 export type ResolvedSidebar = ResolvedSidebarItem[] | ResolvedSidebarMulti
 
@@ -51,7 +48,6 @@ export type ResolvedSidebar = ResolvedSidebarItem[] | ResolvedSidebarMulti
  *
  * 已解析的多个侧边栏
  * 将路径映射到已解析的侧边栏项目
- * @internal
  */
 export type ResolvedSidebarMulti = Record<
   string,
@@ -64,7 +60,6 @@ export type ResolvedSidebarMulti = Record<
  *
  * 已解析的侧边栏子项
  * 已处理的侧边栏项目，准备用于渲染
- * @internal
  */
 export interface ResolvedSidebarItem {
   /**

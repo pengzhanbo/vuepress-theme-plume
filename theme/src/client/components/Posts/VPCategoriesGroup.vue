@@ -41,7 +41,7 @@ watch(
   { immediate: true },
 )
 
-function hasExpand(item: CategoryItem, id: string) {
+function hasExpand(item: CategoryItem, id: string): boolean {
   return item.id === id
     || item.items.filter(item => item.type === 'category').some(item => hasExpand(item, id))
 }

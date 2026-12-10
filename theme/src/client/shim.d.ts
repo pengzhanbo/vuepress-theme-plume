@@ -5,9 +5,47 @@ declare module '*.vue' {
   export default comp
 }
 
+/**
+ * `@theme/*` is a bundler-only alias registered by the theme itself
+ * (see `node/config/setupAlias.ts`), used to publish overridable SFC sources.
+ *
+ * It has no TypeScript counterpart, so type checkers fall back to this
+ * declaration when the alias cannot be resolved. Consumers who map the alias
+ * in `tsconfig.json#paths` keep precise types, because a successful module
+ * resolution takes precedence over ambient declarations.
+ *
+ * `@theme/*` 是主题自身注册的、仅存在于打包器的别名
+ * （见 `node/config/setupAlias.ts`），用于发布可被覆盖的 SFC 源码。
+ *
+ * 它没有对应的 TypeScript 解析规则，因此在无法解析时由本声明兜底。
+ * 使用者在 `tsconfig.json#paths` 中映射该别名时仍会得到精确类型，
+ * 因为成功的模块解析优先于环境声明。
+ */
+declare module '@theme/*' {
+  import type { DefineComponent } from 'vue'
+
+  const comp: DefineComponent<Record<string, any>, Record<string, any>, any>
+  export default comp
+}
+
+/**
+ * `@internal/*` are virtual modules generated at build time by VuePress/theme.
+ *
+ * `@internal/*` 是 VuePress 与主题在构建期生成的虚拟模块。
+ */
+declare module '@internal/*' {
+  const mod: any
+  export = mod
+}
+
 declare module '*.module.css' {
   const classes: { [key: string]: string }
   export default classes
+}
+
+declare module '*.css' {
+  const styles: string
+  export default styles
 }
 
 declare module '@internal/articleTagColors' {

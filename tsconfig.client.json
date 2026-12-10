@@ -1,0 +1,24 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@theme/*": [
+        "./theme/src/client/components/*"
+      ]
+    },
+    "types": [
+      "webpack-env",
+      "vite/client",
+      "vuepress/client-types"
+    ],
+    "noEmit": true
+  },
+  "include": [
+    "./theme/src/client/**/*.ts",
+    "./theme/src/client/**/*.vue",
+    "./theme/src/client/**/*.d.ts"
+  ],
+  "exclude": [
+    "./theme/src/client/__test__"
+  ]
+}

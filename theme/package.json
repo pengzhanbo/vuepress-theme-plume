@@ -31,15 +31,60 @@
       "types": "./dist/client/index.d.ts",
       "import": "./dist/client/index.js"
     },
+    "./client-types": {
+      "types": "./dist/client/shim.d.ts"
+    },
     "./components/*": {
+      "types": "./dist/client/types/component.d.ts",
       "import": "./dist/client/components/*"
+    },
+    "./components/Home/VPHomeBox.vue": {
+      "types": "./dist/client/types/VPHomeBox.d.ts",
+      "import": "./dist/client/components/Home/VPHomeBox.vue"
+    },
+    "./components/VPButton.vue": {
+      "types": "./dist/client/types/VPButton.d.ts",
+      "import": "./dist/client/components/VPButton.vue"
+    },
+    "./components/VPIcon.vue": {
+      "types": "./dist/client/types/VPIcon.d.ts",
+      "import": "./dist/client/components/VPIcon.vue"
+    },
+    "./components/VPImage.vue": {
+      "types": "./dist/client/types/VPImage.d.ts",
+      "import": "./dist/client/components/VPImage.vue"
+    },
+    "./components/VPLink.vue": {
+      "types": "./dist/client/types/VPLink.d.ts",
+      "import": "./dist/client/components/VPLink.vue"
     },
     "./composables": {
       "types": "./dist/client/composables/index.d.ts",
       "import": "./dist/client/composables/index.js"
     },
     "./features/*": {
+      "types": "./dist/client/types/component.d.ts",
       "import": "./dist/client/features/components/*"
+    },
+    "./features/NpmBadge.vue": {
+      "types": "./dist/client/types/NpmBadge.d.ts",
+      "import": "./dist/client/features/components/NpmBadge.vue"
+    },
+    "./features/NpmBadgeGroup.vue": {
+      "types": "./dist/client/types/NpmBadgeGroup.d.ts",
+      "import": "./dist/client/features/components/NpmBadgeGroup.vue"
+    },
+    "./features/PageContextMenu.vue": {
+      "types": "./dist/client/types/PageContextMenu.d.ts",
+      "import": "./dist/client/features/components/PageContextMenu.vue"
+    },
+    "./features/RepoCard.vue": {
+      "types": "./dist/client/types/RepoCard.d.ts",
+      "import": "./dist/client/features/components/RepoCard.vue"
+    },
+    "./features/Swiper.vue": {
+      "types": "./dist/client/types/Swiper.d.ts",
+      "import": "./dist/client/features/components/Swiper.vue"
     },
     "./shared": {
       "types": "./dist/shared/index.d.ts",

@@ -35,6 +35,29 @@ import VPButton from 'vuepress-theme-plume/components/VPButton.vue'
 import VPLink from 'vuepress-theme-plume/components/VPLink.vue'
 ```
 
+## 类型声明
+
+主题的组件以 `.vue` 源码形式发布，便于通过 `@theme/*` 路径别名覆盖任意组件。
+为了让使用者的类型检查不进入这些源码，主题的公开入口（`vuepress-theme-plume/client`、
+`vuepress-theme-plume/components/*`、`vuepress-theme-plume/features/*`）都提供了独立的类型声明，
+因此导入主题组件不会引入主题内部的源码类型错误。
+
+在自己编写的组件中直接引用 `@theme/*` 等主题内部别名时，可以引入主题提供的类型声明：
+
+```ts
+/// <reference types="vuepress-theme-plume/client-types" />
+```
+
+也可以添加到 `.vuepress/tsconfig.json`：
+
+```json
+{
+  "compilerOptions": {
+    "types": ["vuepress/client-types", "vuepress-theme-plume/client-types"]
+  }
+}
+```
+
 ## 组合式 API
 
 所有组合式 API 均从 `vuepress-theme-plume/composables` 导入。

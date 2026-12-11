@@ -6,7 +6,6 @@ import type { ThemeBadge, ThemeIcon } from '../common/index.js'
  *
  * 主题内部使用的已解析的导航项
  * 已解析导航项的联合类型
- * @internal
  */
 export type ResolvedNavItem =
   | ResolvedNavItemWithLink
@@ -18,7 +17,6 @@ export type ResolvedNavItem =
  *
  * 主题内部使用的已解析的导航链接项
  * 准备用于渲染的单个链接导航项
- * @internal
  */
 export interface ResolvedNavItemWithLink {
   /**
@@ -82,7 +80,6 @@ export interface ResolvedNavItemWithLink {
  *
  * 主题内部使用的已解析的导航子项（下拉菜单）
  * 下拉菜单中的项目组
- * @internal
  */
 export interface ResolvedNavItemChildren {
   /**
@@ -116,7 +113,6 @@ export interface ResolvedNavItemChildren {
  *
  * 主题内部使用的已解析的带子项的导航项
  * 下拉菜单导航项
- * @internal
  */
 export interface ResolvedNavItemWithChildren {
   /**

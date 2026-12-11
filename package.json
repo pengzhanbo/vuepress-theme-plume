@@ -40,7 +40,8 @@
     "release:sync": "node scripts/mirror-sync.mjs",
     "release:publish": "pnpm -r publish --tag latest",
     "release:version": "bumpp package.json plugins/*/package.json theme/package.json cli/package.json --execute=\"pnpm release:changelog\" --commit \"build: publish v%s\" --all --tag --push",
-    "release": "pnpm release:check && pnpm release:version"
+    "release": "pnpm release:check && pnpm release:version",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.client.json"
   },
   "devDependencies": {
     "@commitlint/cli": "catalog:dev",
@@ -82,6 +83,7 @@
     "typescript": "catalog:dev",
     "unrun": "catalog:dev",
     "vitest": "catalog:dev",
+    "vue-tsc": "catalog:dev",
     "wait-on": "catalog:dev"
   },
   "simple-git-hooks": {

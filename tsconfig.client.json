@@ -1,0 +1,33 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@theme/*": [
+        "./theme/src/client/components/*"
+      ],
+      "@vuepress-plume/plugin-search": [
+        "./plugins/plugin-search/src/shared/index.ts"
+      ],
+      "vuepress-plugin-md-power": [
+        "./plugins/plugin-md-power/src/shared/index.ts"
+      ],
+      "vuepress-plugin-md-power/client": [
+        "./plugins/plugin-md-power/src/client/index.ts"
+      ]
+    },
+    "types": [
+      "webpack-env",
+      "vite/client",
+      "vuepress/client-types"
+    ],
+    "noEmit": true
+  },
+  "include": [
+    "./theme/src/client/**/*.ts",
+    "./theme/src/client/**/*.vue",
+    "./theme/src/client/**/*.d.ts"
+  ],
+  "exclude": [
+    "./theme/src/client/__test__"
+  ]
+}

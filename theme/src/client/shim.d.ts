@@ -5,9 +5,55 @@ declare module '*.vue' {
   export default comp
 }
 
-declare module '*.module.css' {
-  const classes: { [key: string]: string }
-  export default classes
+/**
+ * `@theme/*` is a bundler-only alias registered by the theme itself
+ * (see `node/config/setupAlias.ts`), used to publish overridable SFC sources.
+ *
+ * It has no TypeScript counterpart, so type checkers fall back to this
+ * declaration when the alias cannot be resolved. Consumers who map the alias
+ * in `tsconfig.json#paths` keep precise types, because a successful module
+ * resolution takes precedence over ambient declarations.
+ *
+ * `@theme/*` 是主题自身注册的、仅存在于打包器的别名
+ * （见 `node/config/setupAlias.ts`），用于发布可被覆盖的 SFC 源码。
+ *
+ * 它没有对应的 TypeScript 解析规则，因此在无法解析时由本声明兜底。
+ * 使用者在 `tsconfig.json#paths` 中映射该别名时仍会得到精确类型，
+ * 因为成功的模块解析优先于环境声明。
+ */
+declare module '@theme/*' {
+  import type { DefineComponent } from 'vue'
+
+  const comp: DefineComponent<Record<string, any>, Record<string, any>, any>
+  export default comp
+}
+
+/**
+ * Fallback for `@internal/*` virtual modules generated at build time by
+ * VuePress/theme that have no dedicated declaration below.
+ *
+ * Only a default export is declared so the shim stays valid under ESM
+ * (`module: ESNext` + `verbatimModuleSyntax`); every module that is imported
+ * with named bindings must declare them explicitly.
+ *
+ * `@internal/*` 是 VuePress 与主题在构建期生成的虚拟模块，这里是通用兜底声明。
+ *
+ * 仅声明默认导出，以保证本声明在 ESM（`module: ESNext` + `verbatimModuleSyntax`）
+ * 下合法；任何以具名导入方式使用的模块，都必须在下文显式声明。
+ */
+declare module '@internal/*' {
+  const mod: any
+  export default mod
+}
+
+declare module '@internal/encrypt-snippets' {
+  const snippets: Record<string, () => Promise<{ default: string }>>
+  export default snippets
+}
+
+declare module '@internal/md-power/replEditorData' {
+  const editorData: any
+  export default editorData
 }
 
 declare module '@internal/articleTagColors' {
@@ -18,44 +64,35 @@ declare module '@internal/articleTagColors' {
 }
 
 declare module '@internal/themePlumeData' {
-  import type { PlumeThemeData } from '../shared/index.js'
-
-  const themeData: PlumeThemeData
+  const themeData: import('../shared/index.js').ThemeData
   export {
     themeData,
   }
 }
 
 declare module '@internal/postsData' {
-  import type { ThemePosts } from '../shared/index.js'
-
-  const postsData: Record<string, ThemePosts>
+  const postsData: Record<string, import('../shared/index.js').ThemePosts>
   export {
     postsData,
   }
 }
 
 declare module '@internal/seriesData' {
-  import type { ThemeSeriesData } from '../shared/index.js'
-
-  const seriesData: ThemeSeriesData
+  const seriesData: import('../shared/index.js').ThemeSeriesData
   export {
     seriesData,
   }
 }
 
 declare module '@internal/collectionsData' {
-  import type { ThemeCollectionItem } from '../shared/index.js'
-  const collections: Record<string, ThemeCollectionItem[]>
+  const collections: Record<string, import('../shared/index.js').ThemeCollectionItem[]>
   export {
     collections,
   }
 }
 
 declare module '@internal/sidebar' {
-  import type { ThemeSidebarData } from '../shared/index.js'
-
-  const sidebar: ThemeSidebarData
+  const sidebar: import('../shared/index.js').ThemeSidebarData
   export {
     sidebar,
   }
@@ -99,9 +136,7 @@ declare module '@internal/home-hero-effects' {
 }
 
 declare module '@internal/bulletin-data' {
-  import type { BulletinOptions } from '../shared/index.js'
-
-  const bulletinData: Record<string, BulletinOptions>
+  const bulletinData: Record<string, import('../shared/index.js').BulletinOptions>
   export {
     bulletinData,
   }

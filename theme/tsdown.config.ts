@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 import { defineConfig, type UserConfig } from 'tsdown'
+import { rewriteClientTypeImports } from '../scripts/client-types.js'
 import { rewriteBundle } from '../scripts/strip-comments.js'
 import { argv } from '../scripts/tsdown-args'
 
@@ -100,6 +101,13 @@ export default defineConfig((cli) => {
           './utils/index.js',
           './config.js',
         ] },
+        onSuccess: async (config) => {
+          await rewriteBundle(config)
+          // 类型入口不能指向 `.vue` 源码，否则使用者的类型检查会进入主题内部实现
+          // The type entry must not point at `.vue` sources, otherwise the
+          // consumer's type checker would walk into theme internals
+          await rewriteClientTypeImports(config, './src/client/types')
+        },
       },
       ...featuresComposables.map(file => ({
         ...DEFAULT_OPTIONS,

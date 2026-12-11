@@ -38,3 +38,6 @@ jobs:
 
       - name: Markdown linter
         run: pnpm run lint:md
+
+      - name: Type check
+        run: pnpm run typecheck

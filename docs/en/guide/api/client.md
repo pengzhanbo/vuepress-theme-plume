@@ -35,6 +35,32 @@ import VPButton from 'vuepress-theme-plume/components/VPButton.vue'
 import VPLink from 'vuepress-theme-plume/components/VPLink.vue'
 ```
 
+## Type Declarations
+
+Theme components are published as `.vue` sources so that any component can be
+overridden through the `@theme/*` path alias. To keep a consumer's type checker
+out of those sources, every public entry (`vuepress-theme-plume/client`,
+`vuepress-theme-plume/components/*`, `vuepress-theme-plume/features/*`) ships its
+own type declarations, so importing a theme component never surfaces type errors
+from theme internals.
+
+When your own components import theme internal aliases such as `@theme/*`, add
+the bundled type declarations:
+
+```ts
+/// <reference types="vuepress-theme-plume/client-types" />
+```
+
+Or add it to `.vuepress/tsconfig.json`:
+
+```json
+{
+  "compilerOptions": {
+    "types": ["vuepress/client-types", "vuepress-theme-plume/client-types"]
+  }
+}
+```
+
 ## Composable APIs
 
 All composable APIs are imported from `vuepress-theme-plume/composables`.

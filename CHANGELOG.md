@@ -1,3 +1,10 @@
+# [1.0.0-rc.221](https://github.com/pengzhanbo/vuepress-theme-plume/compare/v1.0.0-rc.220...v1.0.0-rc.221) (2026-12-11)
+
+### Bug Fixes
+
+* add type declarations for published components, close [#1100](https://github.com/pengzhanbo/vuepress-theme-plume/issues/1100) ([#1104](https://github.com/pengzhanbo/vuepress-theme-plume/issues/1104)) ([46d2426](https://github.com/pengzhanbo/vuepress-theme-plume/commit/46d242677c7dd9f21b3b965f13057402197e95d8))
+* **theme:** skip scroll restoration instead of restoring position, close [#1101](https://github.com/pengzhanbo/vuepress-theme-plume/issues/1101) ([#1103](https://github.com/pengzhanbo/vuepress-theme-plume/issues/1103)) ([7fc9e10](https://github.com/pengzhanbo/vuepress-theme-plume/commit/7fc9e10d923b82b33deaa1b3e69db2757113ea54))
+
 # [1.0.0-rc.220](https://github.com/pengzhanbo/vuepress-theme-plume/compare/v1.0.0-rc.219...v1.0.0-rc.220) (2026-11-29)
 
 ### Bug Fixes

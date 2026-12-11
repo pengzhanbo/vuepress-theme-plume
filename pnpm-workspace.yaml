@@ -191,7 +191,7 @@ catalogs:
     gray-matter: ^4.0.3
     hash-wasm: ^4.13.0
     js-tokens: ^10.0.2
-    js-yaml: ^5.5.0
+    js-yaml: ^5.5.1
     katex: ^0.19.1
     local-pkg: ^2.0.0
     mark.js: ^8.11.1

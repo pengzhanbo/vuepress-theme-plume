@@ -133,7 +133,7 @@ const isDark = useDarkMode()
 }
 
 .vp-caniuse-baseline .title a::after {
-  display: none;
+  display: none !important;
 }
 
 .vp-caniuse-baseline :where(.baseline-container, .baseline-content, .supports) {
@@ -163,7 +163,7 @@ const isDark = useDarkMode()
 }
 
 .vp-caniuse-baseline p {
-  margin: 0;
+  margin: 0 !important;
   line-height: 24px;
 }
 

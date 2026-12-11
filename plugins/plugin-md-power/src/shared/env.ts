@@ -1,5 +1,3 @@
-/* eslint-disable jsdoc/no-multi-asterisks */
-
 import type { Env } from 'markdown-it'
 
 /**
@@ -57,8 +55,8 @@ export interface MarkdownEnvPreset {
    * ```
    * same as / 等价于
    * ```markdown
-   * *[HTML]: Hyper Text Markup Language
-   * *[W3C]: World Wide Web Consortium
+   * [HTML]: Hyper Text Markup Language
+   * [W3C]: World Wide Web Consortium
    *
    * The HTML specification is maintained by the W3C.
    * ```

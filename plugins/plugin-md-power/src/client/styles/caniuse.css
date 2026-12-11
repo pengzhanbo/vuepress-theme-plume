@@ -113,7 +113,7 @@
 }
 
 .vp-caniuse-table .caniuse-footer a::after {
-  display: none;
+  display: none !important;
 }
 
 .vp-caniuse-table .caniuse-footer time {

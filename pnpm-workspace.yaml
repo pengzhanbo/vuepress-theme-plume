@@ -124,7 +124,7 @@ catalogs:
     memfs: ^4.80.1
     mermaid: ^12.4.1
     nano-staged: ^1.0.2
-    oxfmt: ^0.81.0
+    oxfmt: ^0.82.0
     postcss: ^8.5.34
     rimraf: ^6.1.4
     simple-git-hooks: ^2.14.0

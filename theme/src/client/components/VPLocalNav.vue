@@ -12,7 +12,7 @@ const { open, showOutline } = defineProps<{
 defineEmits<(e: 'openMenu') => void>()
 
 const { theme } = useData()
-const { isPosts, isPostsLayout } = usePostsPageData()
+const { isPostsDetail } = usePostsPageData()
 
 const { hasSidebar, hasLocalNav } = useLayout()
 const { isSidebarCollapsed } = useSidebarControl()
@@ -39,14 +39,14 @@ const classes = computed(() => {
     'vp-local-nav': true,
     'fixed': empty.value,
     'reached-top': y.value >= navHeight.value,
-    'is-posts': isPosts.value && !isPostsLayout.value,
+    'is-posts': isPostsDetail.value,
     'with-outline': !showOutline,
     'has-sidebar': hasSidebar.value && !isSidebarCollapsed.value,
   }
 })
 
 const showLocalNav = computed(() => {
-  return (hasSidebar.value || (isPosts.value && !isPostsLayout.value)) && !empty.value
+  return (hasSidebar.value || isPostsDetail.value) && !empty.value
 })
 </script>
 
@@ -54,8 +54,8 @@ const showLocalNav = computed(() => {
   <div v-if="showLocalNav" :class="classes">
     <button
       type="button"
-      class="menu" :class="{ hidden: isPosts }"
-      :disabled="isPosts"
+      class="menu" :class="{ hidden: isPostsDetail }"
+      :disabled="isPostsDetail"
       :aria-expanded="open"
       aria-controls="SidebarNav"
       @click="$emit('openMenu')"

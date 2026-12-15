@@ -10,10 +10,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
  */
 const hoisted = vi.hoisted(() => ({
   getAbsoluteTop: vi.fn(() => Number.NaN),
+  contentUpdatedCallback: undefined as undefined | ((reason: string) => void),
 }))
 
 vi.mock('vuepress/client', () => ({
-  onContentUpdated: vi.fn(),
+  onContentUpdated: vi.fn((fn: (reason: string) => void) => {
+    hoisted.contentUpdatedCallback = fn
+  }),
   useRouter: () => ({
     currentRoute: { value: { path: '/', query: {}, hash: '' } },
     options: {},
@@ -33,7 +36,7 @@ vi.mock('../utils/index.js', () => ({
   getAbsoluteTop: hoisted.getAbsoluteTop,
 }))
 
-const { getHeaders } = await import('../composables/outline.js')
+const { getHeaders, setupHeaders } = await import('../composables/outline.js')
 
 interface FakeNodeOptions {
   nodeType?: number
@@ -195,6 +198,7 @@ function stubDocument(headers: FakeNode[], ignored: FakeNode[] = []) {
 
 beforeEach(() => {
   hoisted.getAbsoluteTop.mockClear()
+  hoisted.contentUpdatedCallback = undefined
 })
 
 afterEach(() => {
@@ -312,5 +316,23 @@ describe('getHeaders', () => {
     stubDocument([header])
 
     expect(getHeaders()[0].title).toBe('Hello World Keep Extra tail')
+  })
+})
+
+describe('setupHeaders', () => {
+  it('clears headers when content unmounts and updates them on the next mount', () => {
+    stubDocument([createHeader(2, 'stale', { title: 'Stale' })])
+    const headers = setupHeaders()
+
+    hoisted.contentUpdatedCallback!('mounted')
+    expect(headers.value.map(item => item.link)).toEqual(['#stale'])
+
+    // 旧 DOM 仍存在，但卸载回调必须清空标题，避免进入无 `<Content>` 的页面后残留。
+    hoisted.contentUpdatedCallback!('beforeUnmount')
+    expect(headers.value).toEqual([])
+
+    stubDocument([createHeader(2, 'fresh', { title: 'Fresh' })])
+    hoisted.contentUpdatedCallback!('mounted')
+    expect(headers.value.map(item => item.link)).toEqual(['#fresh'])
   })
 })

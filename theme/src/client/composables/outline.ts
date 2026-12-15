@@ -151,7 +151,18 @@ const headers = ref<MenuItem[]>([])
 export function setupHeaders(): Ref<MenuItem[]> {
   const { frontmatter, theme } = useData()
 
-  onContentUpdated(() => {
+  onContentUpdated((reason) => {
+    if (reason === 'beforeUnmount') {
+      // 内容卸载前旧 DOM 仍在文档中，此时读取会保留上一页的标题；
+      // 进入不含 `<Content>` 的页面后，残留的 `headers` 会误触发目录相关 UI。
+      // The old DOM is still attached before unmount, so reading it would keep
+      // the previous page's headers. Pages without `<Content>` would then render
+      // stale outline UI based on `hasLocalNav`.
+      headers.value = []
+      resolvedHeaders.length = 0
+      invalidateHeaderTops()
+      return
+    }
     headers.value = getHeaders(frontmatter.value.outline ?? theme.value.outline)
     // 内容更新后标题位置可能变化，使缓存失效，下次读取时重新测量。
     // Content updates may move the headers, so invalidate the cache and let it be

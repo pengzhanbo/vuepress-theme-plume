@@ -25,7 +25,7 @@ export function usePostsPageData(): {
 
   const isPostsLayout = computed(() => postLayouts.includes(page.value.type))
 
-  const isPostsDetail = computed(() => isPosts.value && !isPostsLayout.value && !(frontmatter.value.home ?? frontmatter.value.pageLayout === 'home'))
+  const isPostsDetail = computed(() => isPosts.value && !isPostsLayout.value && !(frontmatter.value.home || frontmatter.value.pageLayout === 'home'))
 
   return {
     isPosts,

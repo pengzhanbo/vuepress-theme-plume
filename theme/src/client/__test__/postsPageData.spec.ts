@@ -46,6 +46,12 @@ describe('usePostsPageData', () => {
     expect(usePostsPageData().isPostsDetail.value).toBe(false)
   })
 
+  it('still excludes the home layout when `home` is false', () => {
+    hoisted.frontmatter.value = { home: false, pageLayout: 'home' }
+
+    expect(usePostsPageData().isPostsDetail.value).toBe(false)
+  })
+
   it('does not treat posts list layouts as post detail pages', () => {
     hoisted.page.value = { type: 'posts' }
     const { isPosts, isPostsLayout, isPostsDetail } = usePostsPageData()

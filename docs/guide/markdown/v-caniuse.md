@@ -50,7 +50,7 @@ export default defineUserConfig({
 
    必填。 正确取值请参考 [caniuse-embed.vercel.app](https://caniuse-embed.vercel.app/zh-CN)
 
-- `{browser_period}`
+- `{browser_versions}`
 
   可选。当前特性在多个版本周期中的支持情况。
 
@@ -79,24 +79,39 @@ export default defineUserConfig({
 
 ## 示例
 
-**获取 css 伪类选择器 `:dir()` 在各个浏览器的支持情况：**
+**获取各个浏览器的支持情况：**
 
 ```md
 @[caniuse](css-matches-pseudo)
+@[caniuse](zstd)
+@[caniuse](mdn-api_audiodata_copyto)
+@[caniuse](mdn-api_backgroundfetchregistration_abort)
+@[caniuse](mdn-api_document_write)
+@[caniuse](mdn-api_entrysync)
 ```
 
 效果：
 
 @[caniuse](css-matches-pseudo)
 
-**显示 css 伪类选择器 `:dir()` 的基线支持情况：**
+@[caniuse](zstd)
+
+@[caniuse](mdn-api_audiodata_copyto)
+
+@[caniuse](mdn-api_backgroundfetchregistration_abort)
+
+@[caniuse](mdn-api_document_write)
+
+@[caniuse](mdn-api_entrysync)
+
+**显示基线支持情况：**
 
 ```md
 @[caniuse baseline](css-matches-pseudo)
-@[caniuse baseline](mdn-css_at-rules_view-transition)
-@[caniuse baseline](mdn-api_document_write)
-@[caniuse baseline](mdn-api_backgroundfetchregistration_abort)
 @[caniuse baseline](zstd)
+@[caniuse baseline](mdn-api_audiodata_copyto)
+@[caniuse baseline](mdn-api_backgroundfetchregistration_abort)
+@[caniuse baseline](mdn-api_document_write)
 @[caniuse baseline](mdn-api_entrysync)
 @[caniuse baseline](it-unknown-feature)
 ```
@@ -105,13 +120,13 @@ export default defineUserConfig({
 
 @[caniuse baseline](css-matches-pseudo)
 
-@[caniuse baseline](mdn-css_at-rules_view-transition)
+@[caniuse baseline](zstd)
 
-@[caniuse baseline](mdn-api_document_write)
+@[caniuse baseline](mdn-api_audiodata_copyto)
 
 @[caniuse baseline](mdn-api_backgroundfetchregistration_abort)
 
-@[caniuse baseline](zstd)
+@[caniuse baseline](mdn-api_document_write)
 
 @[caniuse baseline](mdn-api_entrysync)
 

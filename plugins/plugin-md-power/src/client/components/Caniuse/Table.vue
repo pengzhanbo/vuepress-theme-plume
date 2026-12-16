@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import type { CaniuseFeatureData } from '../../../shared/index.js'
+import { useDarkMode } from '@vuepress/helper/client'
 import { toRef } from 'vue'
-import { useCaniuse } from '../../composables/caniuse.js'
+import { useCaniuse, useCaniuseBaseline } from '../../composables/caniuse.js'
+import Deprecated from './BaselineDeprecated.vue'
+import Discouraged from './BaselineDiscouraged.vue'
+import Experimental from './BaselineExperimental.vue'
+import High from './BaselineHigh.vue'
+import Limit from './BaselineLimit.vue'
+import Low from './BaselineLow.vue'
 
 const { data, past = 2, future = 1 } = defineProps<{
   data: CaniuseFeatureData
@@ -9,11 +16,22 @@ const { data, past = 2, future = 1 } = defineProps<{
   future?: number
 }>()
 
+const icons = {
+  deprecated: Deprecated,
+  discouraged: Discouraged,
+  experimental: Experimental,
+  high: High,
+  limit: Limit,
+  low: Low,
+}
+
 const { supportList, browsers, usage, updated } = useCaniuse(
   toRef(() => data),
   toRef(() => past),
   toRef(() => future),
 )
+const { baseline } = useCaniuseBaseline(toRef(() => data))
+const isDark = useDarkMode()
 </script>
 
 <template>
@@ -22,6 +40,13 @@ const { supportList, browsers, usage, updated } = useCaniuse(
       <a v-if="data.url" :href="data.url" target="_blank" rel="noopener noreferrer" v-html="data.title" />
       <span v-else v-html="data.title" />
     </p>
+    <div class="vp-caniuse-baseline" :class="[baseline.type]">
+      <component :is="icons[baseline.type]" :key="baseline.type" class="logo" :dark="isDark" />
+      <p class="header">
+        <span v-if="baseline.title">{{ baseline.title }}</span>
+        <span v-if="baseline.label" class="label">{{ baseline.label }}</span>
+      </p>
+    </div>
     <div v-if="data.description" class="description" v-html="data.description" />
 
     <div class="supports-container">
@@ -92,8 +117,7 @@ const { supportList, browsers, usage, updated } = useCaniuse(
 
     <div class="caniuse-footer">
       <span>data: </span>
-      <a v-if="data.source === 'caniuse'" :href="`https://caniuse.com/${data.id}`" target="_blank" rel="noopener noreferrer" aria-label="caniuse">caniuse</a>
-      <a v-else href="https://github.com/mdn/browser-compat-data" target="_blank" rel="noopener noreferrer" aria-label="MDN">MDN</a>
+      <a :href="`https://caniuse.com/${data.id}`" target="_blank" rel="noopener noreferrer" aria-label="caniuse">{{ data.source === 'caniuse' ? 'caniuse' : 'MDN' }}</a>
       {{ ' | ' }}
       <span>embed: </span>
       <a href="https://caniuse.pengzhanbo.cn" target="_blank" rel="noopener noreferrer" aria-label="caniuse-embed">caniuse.pengzhanbo.cn</a>

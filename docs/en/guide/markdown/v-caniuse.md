@@ -50,7 +50,7 @@ You can use this tool directly to help generate the markdown code.
 
    Required. For correct values, please refer to [caniuse-embed.vercel.app](https://caniuse-embed.vercel.app/zh-CN).
 
-- `{browser_period}`
+- `{browser_versions}`
 
   Optional. The support status of the current feature across multiple version cycles.
 
@@ -79,37 +79,54 @@ You can use this tool directly to help generate the markdown code.
 
 ## Examples
 
-**Get the browser support for the CSS pseudo-class selector `:dir()`:**
+**Get the browser support:**
 
 ```md
 @[caniuse](css-matches-pseudo)
+@[caniuse](zstd)
+@[caniuse](mdn-api_audiodata_copyto)
+@[caniuse](mdn-api_backgroundfetchregistration_abort)
+@[caniuse](mdn-api_document_write)
+@[caniuse](mdn-api_entrysync)
 ```
 
 Result:
 
 @[caniuse](css-matches-pseudo)
 
-**Display baseline support for the CSS pseudo-class selector `:dir()`:**
+@[caniuse](zstd)
+
+@[caniuse](mdn-api_audiodata_copyto)
+
+@[caniuse](mdn-api_backgroundfetchregistration_abort)
+
+@[caniuse](mdn-api_document_write)
+
+@[caniuse](mdn-api_entrysync)
+
+**Display baseline support:**
 
 ```md
 @[caniuse baseline](css-matches-pseudo)
-@[caniuse baseline](mdn-css_at-rules_view-transition)
-@[caniuse baseline](mdn-api_document_write)
-@[caniuse baseline](mdn-api_backgroundfetchregistration_abort)
 @[caniuse baseline](zstd)
+@[caniuse baseline](mdn-api_audiodata_copyto)
+@[caniuse baseline](mdn-api_backgroundfetchregistration_abort)
+@[caniuse baseline](mdn-api_document_write)
 @[caniuse baseline](mdn-api_entrysync)
 @[caniuse baseline](it-unknown-feature)
 ```
 
 Result:
 
-@[caniuse baseline](mdn-css_at-rules_view-transition)
+@[caniuse baseline](css-matches-pseudo)
 
-@[caniuse baseline](mdn-api_document_write)
+@[caniuse baseline](zstd)
+
+@[caniuse baseline](mdn-api_audiodata_copyto)
 
 @[caniuse baseline](mdn-api_backgroundfetchregistration_abort)
 
-@[caniuse baseline](zstd)
+@[caniuse baseline](mdn-api_document_write)
 
 @[caniuse baseline](mdn-api_entrysync)
 

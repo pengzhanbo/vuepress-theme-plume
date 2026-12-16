@@ -65,6 +65,15 @@
   transition: color var(--vp-t-color);
 }
 
+.vp-caniuse-table .vp-caniuse-baseline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0;
+  margin: 10px;
+  background: none;
+}
+
 .vp-caniuse-table .description {
   margin: 10px;
   font-size: 14px;
@@ -103,13 +112,10 @@
   }
 }
 
-.vp-caniuse-table .caniuse-footer a {
-  transition: color var(--vp-t-color);
-}
-
 .vp-caniuse-table .caniuse-footer a,
 .vp-caniuse-table .caniuse-footer a:hover {
   color: #f0f0f0;
+  text-underline-offset: 2px;
 }
 
 .vp-caniuse-table .caniuse-footer a::after {
@@ -308,7 +314,8 @@
   background: var(--vp-caniuse-no-support-bg);
 }
 
-.vp-caniuse-table .period .y {
+.vp-caniuse-table .period .y,
+.vp-caniuse-table .period .x {
   background: var(--vp-caniuse-support);
 }
 

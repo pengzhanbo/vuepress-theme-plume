@@ -153,7 +153,9 @@ watch(
                   class="vp-doc plume-content"
                   :class="[pageName, enabledExternalLinkIcon && 'external-link-icon-enabled']" vp-content
                 >
-                  <VPReadAid v-if="!mobile && enableReadAid" />
+                  <ClientOnly>
+                    <VPReadAid v-if="!mobile && enableReadAid" />
+                  </ClientOnly>
 
                   <slot name="doc-content-before" />
 

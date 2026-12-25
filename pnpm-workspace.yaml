@@ -97,8 +97,8 @@ catalogs:
     '@commitlint/cli': ^21.3.0
     '@commitlint/config-conventional': ^21.3.0
     '@lunariajs/core': ^0.3.0
-    '@pengzhanbo/eslint-config-vue': ^2.15.2
-    '@pengzhanbo/stylelint-config': ^2.15.2
+    '@pengzhanbo/eslint-config-vue': ^2.15.3
+    '@pengzhanbo/stylelint-config': ^2.15.3
     '@simonwep/pickr': ^1.10.3
     '@types/express': ^5.0.6
     '@types/js-yaml': ^4.0.9
@@ -113,10 +113,10 @@ catalogs:
     '@vitest/coverage-v8': ^5.1.2
     bumpp: ^12.3.0
     conventional-changelog: ^8.1.3
-    conventional-changelog-angular: ^9.4.0
+    conventional-changelog-angular: ^9.4.3
     cpx2: ^9.1.1
     cross-env: ^10.1.0
-    eslint: ^10.16.0
+    eslint: ^10.17.0
     http-server: ^14.1.1
     less: ^4.9.1
     markdown-it: ^15.0.3
@@ -124,7 +124,7 @@ catalogs:
     memfs: ^4.80.1
     mermaid: ^12.4.1
     nano-staged: ^1.0.2
-    oxfmt: ^0.81.0
+    oxfmt: ^0.83.0
     postcss: ^8.5.34
     rimraf: ^6.1.4
     simple-git-hooks: ^2.14.0

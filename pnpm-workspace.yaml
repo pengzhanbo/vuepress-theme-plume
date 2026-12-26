@@ -181,17 +181,17 @@ catalogs:
     '@vueuse/integrations': ^15.1.0
     cac: ^7.1.1
     chart.js: ^4.6.2
-    chokidar: ^6.0.0
+    chokidar: ^6.0.1
     dayjs: ^1.11.23
     echarts: ^6.1.0
     eta: ^4.6.1
-    find-file-icon: ^1.1.0
+    find-file-icon: ^1.1.1
     flowchart.ts: ^4.0.0
     focus-trap: ^8.2.6
     gray-matter: ^4.0.3
     hash-wasm: ^4.13.0
-    js-tokens: ^10.0.2
-    js-yaml: ^5.5.0
+    js-tokens: ^10.0.3
+    js-yaml: ^5.6.1
     katex: ^0.19.1
     local-pkg: ^2.0.0
     mark.js: ^8.11.1
@@ -206,9 +206,9 @@ catalogs:
     picomatch: ^4.0.7
     qrcode: ^1.5.4
     rolldown: ^1.4.0
-    sanitize-html: ^2.18.2
+    sanitize-html: ^2.19.0
     shiki: ^4.6.0
-    sort-package-json: ^4.1.0
+    sort-package-json: ^4.2.1
     tiny-image-size: ^1.0.0
     tm-grammars: ^1.32.22
     tm-themes: ^1.12.12

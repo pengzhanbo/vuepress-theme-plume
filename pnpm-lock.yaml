@@ -308,8 +308,8 @@ catalogs:
       version: 9.5.1
   peer:
     '@iconify/json':
-      specifier: ^2.2.566
-      version: 2.2.566
+      specifier: ^2.2.572
+      version: 2.2.572
     '@mathjax/src':
       specifier: ^4.1.3
       version: 4.1.3
@@ -326,8 +326,8 @@ catalogs:
       specifier: ^3.15.1
       version: 3.15.1
     hls.js:
-      specifier: ^1.7.4
-      version: 1.7.4
+      specifier: ^1.7.5
+      version: 1.7.5
     mpegts.js:
       specifier: ^1.8.2
       version: 1.8.2
@@ -350,8 +350,8 @@ catalogs:
       specifier: ^14.5.0
       version: 14.5.0
     three:
-      specifier: ^0.187.0
-      version: 0.187.0
+      specifier: ^0.188.0
+      version: 0.188.0
   prod:
     '@clack/prompts':
       specifier: ^1.9.0
@@ -777,7 +777,7 @@ importers:
     dependencies:
       '@iconify/json':
         specifier: catalog:peer
-        version: 2.2.566
+        version: 2.2.572
       '@lunariajs/core':
         specifier: catalog:dev
         version: 0.3.0(supports-color@8.1.1)
@@ -825,13 +825,13 @@ importers:
         version: 1.0.11
       postprocessing:
         specifier: catalog:peer
-        version: 6.39.6(three@0.187.0)
+        version: 6.39.6(three@0.188.0)
       swiper:
         specifier: catalog:peer
         version: 14.5.0
       three:
         specifier: catalog:peer
-        version: 0.187.0
+        version: 0.188.0
       vue:
         specifier: ^3.5.47
         version: 3.5.47(typescript@6.0.3)
@@ -850,7 +850,7 @@ importers:
     dependencies:
       '@iconify/json':
         specifier: catalog:peer
-        version: 2.2.566
+        version: 2.2.572
       '@vuepress/bundler-vite':
         specifier: catalog:vuepress
         version: 2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.47)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.108.2)(stylus@0.64.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(yaml@2.9.1)
@@ -871,7 +871,7 @@ importers:
     dependencies:
       '@iconify/json':
         specifier: catalog:peer
-        version: 2.2.566
+        version: 2.2.572
       '@vuepress/bundler-vite':
         specifier: catalog:vuepress
         version: 2.0.0-rc.33(@types/node@26.6.11)(@vue/compiler-sfc@3.5.47)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.108.2)(stylus@0.64.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(yaml@2.9.1)
@@ -1013,7 +1013,7 @@ importers:
         version: 5.3.0(@svta/cml-cta@1.0.9(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1))(@svta/cml-structured-field-values@1.1.6(@svta/cml-utils@1.6.1))(@svta/cml-utils@1.6.1)
       hls.js:
         specifier: catalog:peer
-        version: 1.7.4
+        version: 1.7.5
       mpegts.js:
         specifier: catalog:peer
         version: 1.8.2
@@ -1206,7 +1206,7 @@ importers:
     devDependencies:
       '@iconify/json':
         specifier: catalog:peer
-        version: 2.2.566
+        version: 2.2.572
       '@pinyin-pro/data':
         specifier: catalog:peer
         version: 1.3.1
@@ -1221,13 +1221,13 @@ importers:
         version: 3.29.5
       postprocessing:
         specifier: catalog:peer
-        version: 6.39.6(three@0.187.0)
+        version: 6.39.6(three@0.188.0)
       swiper:
         specifier: catalog:peer
         version: 14.5.0
       three:
         specifier: catalog:peer
-        version: 0.187.0
+        version: 0.188.0
 
 packages:
 
@@ -1613,8 +1613,8 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@iconify/json@2.2.566':
-    resolution: {integrity: sha512-GKQdrhysx+zWEbK4Q4Ch0waeO26PU/YPPhwt3qnyuWXks7OXwXg5/eo8eNCRWmGtJ5P6mXuB7qJaDn9vvNfFDw==}
+  '@iconify/json@2.2.572':
+    resolution: {integrity: sha512-7AR72bTO+oTww6Zjjx3+AhGNMUWSfC7a3BhWCKFKb+Ib3YRPP/TTadfDeqpbKklt32jcbVZu+jVz108UuP7/pg==}
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
@@ -4236,6 +4236,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -4941,8 +4942,8 @@ packages:
     resolution: {integrity: sha512-oaXMACAU0kzOMXBjWpNcX+vlwSBCIAiZ9BHa7gA15NOTtT2L/l8OSZDuqS2XppOhZBPJ7hm4o8ep2kyuip2uEQ==}
     engines: {node: '>=12.0.0'}
 
-  hls.js@1.7.4:
-    resolution: {integrity: sha512-3GlxGdPvT2YHvQYOt+yOzT/DEior/qJVNIylHA77kgeoBTdQQqi70GwefNEUmHQeNGyjC8U62+bruqW/Tpm+tg==}
+  hls.js@1.7.5:
+    resolution: {integrity: sha512-QeE7+eC4fQ5LoeUbfg86tf6M5Nr9LMPMtRCRN42SsKM7AAKGjNULFFlWfKlNZDtBbFBmwQ8VM/pKIcx7TvNE5g==}
 
   hookable@5.5.3:
     resolution: {integrity: sha512-Yc+BQe8SvoXH1643Qez1zqLRmbA5rCL+sSmk6TVos0LWVfNIB7PGncdlId77WzLGSIB5KaWgTaNTs2lNVEI6VQ==}
@@ -6783,8 +6784,8 @@ packages:
     peerDependencies:
       tslib: ^2
 
-  three@0.187.0:
-    resolution: {integrity: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==}
+  three@0.188.0:
+    resolution: {integrity: sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==}
 
   tiny-image-size@1.0.0:
     resolution: {integrity: sha512-0A3CAfJrw+Cp6mxJgumyvqXx19t6WvvaZke2qmJATnHjoHety9UBZPTeAVd5jcyO7wpSIUov3VGn1NTHjH6cdg==}
@@ -7826,7 +7827,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@iconify/json@2.2.566':
+  '@iconify/json@2.2.572':
     dependencies:
       '@iconify/types': 2.0.0
       pathe: 2.0.3
@@ -11516,7 +11517,7 @@ snapshots:
 
   highlight.js@11.11.2: {}
 
-  hls.js@1.7.4: {}
+  hls.js@1.7.5: {}
 
   hookable@5.5.3: {}
 
@@ -12928,9 +12929,9 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  postprocessing@6.39.6(three@0.187.0):
+  postprocessing@6.39.6(three@0.188.0):
     dependencies:
-      three: 0.187.0
+      three: 0.188.0
 
   prelude-ls@1.2.1: {}
 
@@ -13718,7 +13719,7 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  three@0.187.0: {}
+  three@0.188.0: {}
 
   tiny-image-size@1.0.0: {}
 

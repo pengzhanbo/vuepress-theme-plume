@@ -38,7 +38,7 @@ jobs:
         run: pnpm install
 
       - name: Update npm
-        run: npm i -g npm@latest
+        run: npm i -g npm@latest --min-release-age=5
 
       - name: Build And Publish
         id: publish

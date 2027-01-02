@@ -113,6 +113,15 @@ docs:
     url: https://docs.asoe.cn/
     repo: https://github.com/techjiang/
     preview: https://pic1.imgdb.cn/i/0348hE4WxcGW5tgHUwfRNl.png
+  -
+    
+    name: 精华社 · 藏经阁
+    desc: 把代码读慢，把原理讲清
+    logo: https://eslibrary.asoe.cn/images/logo.svg
+    url: https://eslibrary.asoe.cn/
+    repo: https://github.com/techjiang/JinghuaSociety-ScriptureLibrary
+    preview: https://github.com/user-attachments/assets/0fe1082f-0036-4c17-8726-529bd07724de
+
 
 blog:
   -

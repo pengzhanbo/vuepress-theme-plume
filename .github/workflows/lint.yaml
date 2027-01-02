@@ -19,6 +19,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # Skipped when release.yaml calls this workflow, so it can't block a release.
+      - name: Check agent instruction files
+        if: github.event_name == 'pull_request'
+        uses: vishwakulkarni/tidyagents@dbe5588da302841c5c19b493c673c9b61732cde0 # v0.4.0
+        with:
+          min-score: 80
+
       - name: Install pnpm
         uses: pnpm/action-setup@v6
 
